@@ -1,0 +1,43 @@
+{
+ "count": 4,
+ "pages": 1,
+ "current_page": 1,
+ "results": [
+  {
+   "rank": 1,
+   "ticker": "NVDA",
+   "name": "NVIDIA",
+   "mentions": "1501",
+   "upvotes": "9120",
+   "rank_24h_ago": "1",
+   "mentions_24h_ago": "893"
+  },
+  {
+   "rank": 2,
+   "ticker": "AMD",
+   "name": "Advanced Micro Devices",
+   "mentions": 328,
+   "upvotes": 2110,
+   "rank_24h_ago": 3,
+   "mentions_24h_ago": 490
+  },
+  {
+   "rank": 3,
+   "ticker": "MU",
+   "name": "Micron Technology",
+   "mentions": 236,
+   "upvotes": 1500,
+   "rank_24h_ago": null,
+   "mentions_24h_ago": null
+  },
+  {
+   "rank": 4,
+   "ticker": "bad ticker!",
+   "name": "x",
+   "mentions": 1,
+   "upvotes": 1,
+   "rank_24h_ago": 4,
+   "mentions_24h_ago": 1
+  }
+ ]
+}

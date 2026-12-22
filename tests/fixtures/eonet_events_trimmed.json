@@ -1,0 +1,208 @@
+{
+ "events": [
+  {
+   "id": "EONET_25964",
+   "title": "Tropical Cyclone Murasu",
+   "link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_25964",
+   "categories": [
+    {
+     "id": "severeStorms",
+     "title": "Severe Storms"
+    }
+   ],
+   "sources": [
+    {
+     "id": "JTWC",
+     "url": "https://www.metoc.navy.mil/jtwc/products/io0426.tcw"
+    }
+   ],
+   "geometry": [
+    {
+     "magnitudeValue": 65.0,
+     "magnitudeUnit": "kts",
+     "date": "2026-11-02T06:00:00Z",
+     "type": "Point",
+     "coordinates": [
+      80.9,
+      14.2
+     ]
+    },
+    {
+     "magnitudeValue": 65.0,
+     "magnitudeUnit": "kts",
+     "date": "2026-11-02T12:00:00Z",
+     "type": "Point",
+     "coordinates": [
+      80.7,
+      14.7
+     ]
+    },
+    {
+     "magnitudeValue": 85.0,
+     "magnitudeUnit": "kts",
+     "date": "2026-11-02T18:00:00Z",
+     "type": "Point",
+     "coordinates": [
+      80.5,
+      15.1
+     ]
+    },
+    {
+     "magnitudeValue": 85.0,
+     "magnitudeUnit": "kts",
+     "date": "2026-11-03T00:00:00Z",
+     "type": "Point",
+     "coordinates": [
+      80.3,
+      15.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "EONET_25965",
+   "title": "Wildfire in Australia 1033414",
+   "link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_25965",
+   "categories": [
+    {
+     "id": "wildfires",
+     "title": "Wildfires"
+    }
+   ],
+   "sources": [
+    {
+     "id": "GDACS",
+     "url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1033414"
+    }
+   ],
+   "geometry": [
+    {
+     "magnitudeValue": 5066.0,
+     "magnitudeUnit": "hectare",
+     "date": "2026-10-31T19:00:00Z",
+     "type": "Point",
+     "coordinates": [
+      134.88545737051,
+      -15.035052509985
+     ]
+    }
+   ]
+  },
+  {
+   "id": "EONET_25966",
+   "title": "Wildfire in Australia 1033415",
+   "link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_25966",
+   "categories": [
+    {
+     "id": "wildfires",
+     "title": "Wildfires"
+    }
+   ],
+   "sources": [
+    {
+     "id": "GDACS",
+     "url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1033415"
+    }
+   ],
+   "geometry": [
+    {
+     "magnitudeValue": 5213.0,
+     "magnitudeUnit": "hectare",
+     "date": "2026-10-31T19:00:00Z",
+     "type": "Point",
+     "coordinates": [
+      125.62973705062,
+      -16.936648357707
+     ]
+    }
+   ]
+  },
+  {
+   "id": "EONET_25930",
+   "title": "Wildfire in Botswana 1033379",
+   "link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_25930",
+   "categories": [
+    {
+     "id": "wildfires",
+     "title": "Wildfires"
+    }
+   ],
+   "sources": [
+    {
+     "id": "GDACS",
+     "url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1033379"
+    }
+   ],
+   "geometry": [
+    {
+     "magnitudeValue": 6138.0,
+     "magnitudeUnit": "hectare",
+     "date": "2026-10-30T19:00:00Z",
+     "type": "Point",
+     "coordinates": [
+      23.687543042859,
+      -21.411490233305
+     ]
+    }
+   ]
+  },
+  {
+   "id": "EONET_25931",
+   "title": "Wildfire in China 1033390",
+   "link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_25931",
+   "categories": [
+    {
+     "id": "wildfires",
+     "title": "Wildfires"
+    }
+   ],
+   "sources": [
+    {
+     "id": "GDACS",
+     "url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1033390"
+    }
+   ],
+   "geometry": [
+    {
+     "magnitudeValue": 5299.0,
+     "magnitudeUnit": "hectare",
+     "date": "2026-10-30T19:00:00Z",
+     "type": "Point",
+     "coordinates": [
+      126.75404131654,
+      47.269381117348
+     ]
+    }
+   ]
+  },
+  {
+   "id": "EONET_25932",
+   "title": "Wildfire in China 1033391",
+   "link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_25932",
+   "categories": [
+    {
+     "id": "wildfires",
+     "title": "Wildfires"
+    }
+   ],
+   "sources": [
+    {
+     "id": "GDACS",
+     "url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1033391"
+    }
+   ],
+   "geometry": [
+    {
+     "magnitudeValue": 5236.0,
+     "magnitudeUnit": "hectare",
+     "date": "2026-10-30T19:00:00Z",
+     "type": "Point",
+     "coordinates": [
+      126.83864606819,
+      47.259467975125
+     ]
+    }
+   ]
+  }
+ ]
+}

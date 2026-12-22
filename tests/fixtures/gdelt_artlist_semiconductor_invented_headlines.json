@@ -1,0 +1,148 @@
+{
+ "articles": [
+  {
+   "url": "https://outlet1.example/story",
+   "title": "Minister asks why a chat app restricts its  assistant  policy",
+   "seendate": "20261219T010000Z",
+   "domain": "outlet1.example",
+   "language": "English",
+   "sourcecountry": "India"
+  },
+  {
+   "url": "https://outlet2.example/story",
+   "title": "Chip maker to invest $22 . 6 billion in semiconductor manufacturing campus",
+   "seendate": "20261216T073000Z",
+   "domain": "outlet2.example",
+   "language": "English",
+   "sourcecountry": "India"
+  },
+  {
+   "url": "https://outlet3.example/story",
+   "title": "Chip maker picks a site for new $22 . 6 billion chip campus , governor says",
+   "seendate": "20261216T053000Z",
+   "domain": "outlet3.example",
+   "language": "English",
+   "sourcecountry": "United States"
+  },
+  {
+   "url": "https://outlet4.example/story",
+   "title": "What Went Down During the Leaders Meeting",
+   "seendate": "20261217T100000Z",
+   "domain": "outlet4.example",
+   "language": "English",
+   "sourcecountry": "United States"
+  },
+  {
+   "url": "https://outlet5.example/story",
+   "title": "Bank Lends $44M for Townhomes Acquisition",
+   "seendate": "20261221T231500Z",
+   "domain": "outlet5.example",
+   "language": "English",
+   "sourcecountry": "United States"
+  },
+  {
+   "url": "https://outlet6.example/story",
+   "title": "Congress approves chips export - control bill",
+   "seendate": "20261221T231500Z",
+   "domain": "outlet6.example",
+   "language": "English",
+   "sourcecountry": "Australia"
+  },
+  {
+   "url": "https://outlet7.example/story",
+   "title": "Packaging Utilization Forecast Drops to 87 . 3 % in 2028",
+   "seendate": "20261216T053000Z",
+   "domain": "outlet7.example",
+   "language": "English",
+   "sourcecountry": "United States"
+  },
+  {
+   "url": "https://outlet8.example/story",
+   "title": "Lab Suspends Experimental Model After Agents Misbehave",
+   "seendate": "20261221T131500Z",
+   "domain": "outlet8.example",
+   "language": "English",
+   "sourcecountry": "United States"
+  },
+  {
+   "url": "https://outlet9.example/story",
+   "title": "Asian tech stocks may decline as rally wavers",
+   "seendate": "20261222T011500Z",
+   "domain": "outlet9.example",
+   "language": "English",
+   "sourcecountry": "Singapore"
+  },
+  {
+   "url": "https://outlet10.example/story",
+   "title": "Leaders say they will meet next year",
+   "seendate": "20261219T010000Z",
+   "domain": "outlet10.example",
+   "language": "English",
+   "sourcecountry": "United States"
+  },
+  {
+   "url": "https://outlet11.example/story",
+   "title": "Congress moves to close loopholes allowing advanced chips to reach rivals",
+   "seendate": "20261221T233000Z",
+   "domain": "outlet11.example",
+   "language": "English",
+   "sourcecountry": "United States"
+  },
+  {
+   "url": "https://outlet12.example/story",
+   "title": "Memory Maker Moves Beyond Memory Chips . Here Why It Matters . ",
+   "seendate": "20261221T233000Z",
+   "domain": "outlet12.example",
+   "language": "English",
+   "sourcecountry": "United States"
+  },
+  {
+   "url": "https://outlet13.example/story",
+   "title": "Fragile growth spike - Example Line",
+   "seendate": "20261222T011500Z",
+   "domain": "outlet13.example",
+   "language": "English",
+   "sourcecountry": "India"
+  },
+  {
+   "url": "https://outlet14.example/story",
+   "title": "S . Korea corporate growth , profitability hit record highs in Q3 on chip boom",
+   "seendate": "20261216T073000Z",
+   "domain": "outlet14.example",
+   "language": "English",
+   "sourcecountry": ""
+  },
+  {
+   "url": "https://outlet15.example/story",
+   "title": "Congress moves to close loopholes allowing advanced chips to reach rivals",
+   "seendate": "20261221T231500Z",
+   "domain": "outlet15.example",
+   "language": "English",
+   "sourcecountry": "United States"
+  },
+  {
+   "url": "https://outlet16.example/story",
+   "title": "Congress moves to close loopholes allowing advanced chips to reach rivals",
+   "seendate": "20261221T233000Z",
+   "domain": "outlet16.example",
+   "language": "English",
+   "sourcecountry": "United States"
+  },
+  {
+   "url": "https://outlet17.example/story",
+   "title": "Congress moves to close loopholes allowing advanced chips to reach rivals",
+   "seendate": "20261221T233000Z",
+   "domain": "outlet17.example",
+   "language": "English",
+   "sourcecountry": "United States"
+  },
+  {
+   "url": "https://outlet18.example/story",
+   "title": "Congress moves to close loopholes allowing advanced chips to reach rivals",
+   "seendate": "20261221T233000Z",
+   "domain": "outlet18.example",
+   "language": "English",
+   "sourcecountry": "United States"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "meta": {
+  "symbol": "MU",
+  "interval": "1day",
+  "currency": "USD",
+  "exchange_timezone": "America/New_York",
+  "exchange": "NASDAQ",
+  "mic_code": "XNGS",
+  "type": "Common Stock"
+ },
+ "values": [
+  {
+   "datetime": "2026-07-15",
+   "open": "94.10000",
+   "high": "95.80000",
+   "low": "93.50000",
+   "close": "94.03000",
+   "volume": "21458900"
+  },
+  {
+   "datetime": "2026-07-14",
+   "open": "92.00000",
+   "high": "94.40000",
+   "low": "91.70000",
+   "close": "93.12000",
+   "volume": "19875000"
+  },
+  {
+   "datetime": "2026-07-13",
+   "open": "91.20000",
+   "high": "92.60000",
+   "low": "90.80000",
+   "close": "91.95000",
+   "volume": "18002300"
+  }
+ ],
+ "status": "ok"
+}

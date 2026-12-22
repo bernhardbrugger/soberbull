@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+.env
+*.duckdb
+data/
+.claude/settings.local.json
+ui-audit/
+live-check/

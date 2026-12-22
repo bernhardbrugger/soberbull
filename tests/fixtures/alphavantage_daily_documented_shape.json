@@ -1,0 +1,7 @@
+{
+  "Meta Data": {"1. Information": "Daily Prices (open, high, low, close) and Volumes", "2. Symbol": "XYZ"},
+  "Time Series (Daily)": {
+    "2026-10-29": {"1. open": "101.0", "2. high": "103.0", "3. low": "99.5", "4. close": "100.0", "5. volume": "1200"},
+    "2026-10-28": {"1. open": "98.0", "2. high": "102.0", "3. low": "97.5", "4. close": "101.5", "5. volume": "900"}
+  }
+}

@@ -1,0 +1,229 @@
+{
+ "coins": [
+  {
+   "item": {
+    "id": "derive",
+    "coin_id": 52889,
+    "name": "Derive",
+    "symbol": "DRV",
+    "market_cap_rank": 109,
+    "thumb": "https://coin-images.coingecko.com/coins/images/52889/standard/Token_Logo.png?1734601695",
+    "small": "https://coin-images.coingecko.com/coins/images/52889/small/Token_Logo.png?1734601695",
+    "large": "https://coin-images.coingecko.com/coins/images/52889/large/Token_Logo.png?1734601695",
+    "slug": "derive",
+    "price_btc": 6.089689361305704e-06,
+    "score": 0
+   }
+  },
+  {
+   "item": {
+    "id": "pepe-intelligence",
+    "coin_id": 102180390,
+    "name": "Pepe Intelligence",
+    "symbol": "PEI",
+    "market_cap_rank": 815,
+    "thumb": "https://coin-images.coingecko.com/coins/images/102180390/standard/logo.png?1795386812",
+    "small": "https://coin-images.coingecko.com/coins/images/102180390/small/logo.png?1795386812",
+    "large": "https://coin-images.coingecko.com/coins/images/102180390/large/logo.png?1795386812",
+    "slug": "pepe-intelligence",
+    "price_btc": 2.8026427623399105e-07,
+    "score": 1
+   }
+  },
+  {
+   "item": {
+    "id": "zylo-ecosystem",
+    "coin_id": 102174226,
+    "name": "Zylo Ecosystem",
+    "symbol": "ZYLO",
+    "market_cap_rank": 710,
+    "thumb": "https://coin-images.coingecko.com/coins/images/102174226/standard/1000489906.png?1782576108",
+    "small": "https://coin-images.coingecko.com/coins/images/102174226/small/1000489906.png?1782576108",
+    "large": "https://coin-images.coingecko.com/coins/images/102174226/large/1000489906.png?1782576108",
+    "slug": "zylo-ecosystem",
+    "price_btc": 4.114802705814676e-07,
+    "score": 2
+   }
+  },
+  {
+   "item": {
+    "id": "pumpchan",
+    "coin_id": 102180463,
+    "name": "PumpChan",
+    "symbol": "PUMPCHAN",
+    "market_cap_rank": 882,
+    "thumb": "https://coin-images.coingecko.com/coins/images/102180463/standard/cgpgdu48gvw5h9qsqvyvrw4ut0vs.?1795768569",
+    "small": "https://coin-images.coingecko.com/coins/images/102180463/small/cgpgdu48gvw5h9qsqvyvrw4ut0vs.?1795768569",
+    "large": "https://coin-images.coingecko.com/coins/images/102180463/large/cgpgdu48gvw5h9qsqvyvrw4ut0vs.?1795768569",
+    "slug": "pumpchan",
+    "price_btc": 2.513359682121433e-07,
+    "score": 3
+   }
+  },
+  {
+   "item": {
+    "id": "fight-2",
+    "coin_id": 70650,
+    "name": "FIGHT",
+    "symbol": "FIGHT",
+    "market_cap_rank": 738,
+    "thumb": "https://coin-images.coingecko.com/coins/images/70650/standard/FIGHT_Token_Icon_200x200.png?1762972217",
+    "small": "https://coin-images.coingecko.com/coins/images/70650/small/FIGHT_Token_Icon_200x200.png?1762972217",
+    "large": "https://coin-images.coingecko.com/coins/images/70650/large/FIGHT_Token_Icon_200x200.png?1762972217",
+    "slug": "fight-2",
+    "price_btc": 1.629364987612989e-07,
+    "score": 4
+   }
+  },
+  {
+   "item": {
+    "id": "pudgy-penguins",
+    "coin_id": 52622,
+    "name": "Pudgy Penguins",
+    "symbol": "PENGU",
+    "market_cap_rank": 128,
+    "thumb": "https://coin-images.coingecko.com/coins/images/52622/standard/PUDGY_PENGUINS_PENGU_PFP.png?1733809110",
+    "small": "https://coin-images.coingecko.com/coins/images/52622/small/PUDGY_PENGUINS_PENGU_PFP.png?1733809110",
+    "large": "https://coin-images.coingecko.com/coins/images/52622/large/PUDGY_PENGUINS_PENGU_PFP.png?1733809110",
+    "slug": "pudgy-penguins",
+    "price_btc": 7.343371687283117e-08,
+    "score": 5
+   }
+  },
+  {
+   "item": {
+    "id": "world-liberty-financial",
+    "coin_id": 50767,
+    "name": "World Liberty Financial",
+    "symbol": "WLFI",
+    "market_cap_rank": 93,
+    "thumb": "https://coin-images.coingecko.com/coins/images/50767/standard/wlfi.png?1756438915",
+    "small": "https://coin-images.coingecko.com/coins/images/50767/small/wlfi.png?1756438915",
+    "large": "https://coin-images.coingecko.com/coins/images/50767/large/wlfi.png?1756438915",
+    "slug": "world-liberty-financial",
+    "price_btc": 2.7571676316222353e-07,
+    "score": 6
+   }
+  },
+  {
+   "item": {
+    "id": "bitcoin",
+    "coin_id": 1,
+    "name": "Bitcoin",
+    "symbol": "BTC",
+    "market_cap_rank": 1,
+    "thumb": "https://coin-images.coingecko.com/coins/images/1/standard/bitcoin.png?1696501400",
+    "small": "https://coin-images.coingecko.com/coins/images/1/small/bitcoin.png?1696501400",
+    "large": "https://coin-images.coingecko.com/coins/images/1/large/bitcoin.png?1696501400",
+    "slug": "bitcoin",
+    "price_btc": 0.9999799026991355,
+    "score": 7
+   }
+  },
+  {
+   "item": {
+    "id": "venice-token",
+    "coin_id": 54023,
+    "name": "Venice Token",
+    "symbol": "VVV",
+    "market_cap_rank": 57,
+    "thumb": "https://coin-images.coingecko.com/coins/images/54023/standard/VVV_Token_Transparent.png?1741856877",
+    "small": "https://coin-images.coingecko.com/coins/images/54023/small/VVV_Token_Transparent.png?1741856877",
+    "large": "https://coin-images.coingecko.com/coins/images/54023/large/VVV_Token_Transparent.png?1741856877",
+    "slug": "venice-token",
+    "price_btc": 0.00043473602296437895,
+    "score": 8
+   }
+  },
+  {
+   "item": {
+    "id": "solana",
+    "coin_id": 4128,
+    "name": "Solana",
+    "symbol": "SOL",
+    "market_cap_rank": 7,
+    "thumb": "https://coin-images.coingecko.com/coins/images/4128/standard/solana.png?1718769756",
+    "small": "https://coin-images.coingecko.com/coins/images/4128/small/solana.png?1718769756",
+    "large": "https://coin-images.coingecko.com/coins/images/4128/large/solana.png?1718769756",
+    "slug": "solana",
+    "price_btc": 0.0011995648691765272,
+    "score": 9
+   }
+  },
+  {
+   "item": {
+    "id": "lighter",
+    "coin_id": 71121,
+    "name": "Lighter",
+    "symbol": "LIT",
+    "market_cap_rank": 81,
+    "thumb": "https://coin-images.coingecko.com/coins/images/71121/standard/lighter.png?1765888098",
+    "small": "https://coin-images.coingecko.com/coins/images/71121/small/lighter.png?1765888098",
+    "large": "https://coin-images.coingecko.com/coins/images/71121/large/lighter.png?1765888098",
+    "slug": "lighter",
+    "price_btc": 4.794312926958868e-05,
+    "score": 10
+   }
+  },
+  {
+   "item": {
+    "id": "zcash",
+    "coin_id": 486,
+    "name": "Zcash",
+    "symbol": "ZEC",
+    "market_cap_rank": 11,
+    "thumb": "https://coin-images.coingecko.com/coins/images/486/standard/Brandmark-Yellow_%281%29.png?1785810558",
+    "small": "https://coin-images.coingecko.com/coins/images/486/small/Brandmark-Yellow_%281%29.png?1785810558",
+    "large": "https://coin-images.coingecko.com/coins/images/486/large/Brandmark-Yellow_%281%29.png?1785810558",
+    "slug": "zcash",
+    "price_btc": 0.0124002702941069,
+    "score": 11
+   }
+  },
+  {
+   "item": {
+    "id": "official-trump",
+    "coin_id": 53746,
+    "name": "Official Trump",
+    "symbol": "TRUMP",
+    "market_cap_rank": 148,
+    "thumb": "https://coin-images.coingecko.com/coins/images/53746/standard/trump.png?1737171561",
+    "small": "https://coin-images.coingecko.com/coins/images/53746/small/trump.png?1737171561",
+    "large": "https://coin-images.coingecko.com/coins/images/53746/large/trump.png?1737171561",
+    "slug": "official-trump",
+    "price_btc": 1.224923108359574e-05,
+    "score": 12
+   }
+  },
+  {
+   "item": {
+    "id": "chainlink",
+    "coin_id": 877,
+    "name": "Chainlink",
+    "symbol": "LINK",
+    "market_cap_rank": 16,
+    "thumb": "https://coin-images.coingecko.com/coins/images/877/standard/Chainlink_Logo_500.png?1760023405",
+    "small": "https://coin-images.coingecko.com/coins/images/877/small/Chainlink_Logo_500.png?1760023405",
+    "large": "https://coin-images.coingecko.com/coins/images/877/large/Chainlink_Logo_500.png?1760023405",
+    "slug": "chainlink",
+    "price_btc": 0.00015403338871627042,
+    "score": 13
+   }
+  },
+  {
+   "item": {
+    "id": "dogecoin",
+    "coin_id": 5,
+    "name": "Dogecoin",
+    "symbol": "DOGE",
+    "market_cap_rank": 12,
+    "thumb": "https://coin-images.coingecko.com/coins/images/5/standard/dogecoin.png?1696501409",
+    "small": "https://coin-images.coingecko.com/coins/images/5/small/dogecoin.png?1696501409",
+    "large": "https://coin-images.coingecko.com/coins/images/5/large/dogecoin.png?1696501409",
+    "slug": "dogecoin",
+    "price_btc": 9.64155867542851e-07,
+    "score": 14
+   }
+  }
+ ]
+}

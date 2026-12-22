@@ -1,0 +1,17 @@
+{
+ "bad_key": {
+  "code": 401,
+  "message": "**apikey** parameter is incorrect or not specified. You can get your free API Key instantly following this link: https://twelvedata.com/pricing",
+  "status": "error"
+ },
+ "unknown_symbol": {
+  "code": 400,
+  "message": "**symbol** not found: ZZZZ. Please specify it correctly according to API Documentation.",
+  "status": "error"
+ },
+ "out_of_credits": {
+  "code": 429,
+  "message": "You have run out of API credits for the current minute. 9 API credits were used, with the current limit being 8.",
+  "status": "error"
+ }
+}

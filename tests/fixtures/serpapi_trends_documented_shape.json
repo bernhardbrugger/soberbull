@@ -1,0 +1,346 @@
+{
+ "search_metadata": {
+  "status": "Success"
+ },
+ "search_parameters": {
+  "engine": "google_trends",
+  "q": "Micron Technology",
+  "data_type": "TIMESERIES",
+  "date": "today 3-m"
+ },
+ "interest_over_time": {
+  "timeline_data": [
+   {
+    "date": "Oct 20, 2026",
+    "timestamp": "1792454400",
+    "values": [
+     {
+      "query": "Micron Technology",
+      "value": "18",
+      "extracted_value": 18
+     }
+    ]
+   },
+   {
+    "date": "Oct 21, 2026",
+    "timestamp": "1792540800",
+    "values": [
+     {
+      "query": "Micron Technology",
+      "value": "20",
+      "extracted_value": 20
+     }
+    ]
+   },
+   {
+    "date": "Oct 22, 2026",
+    "timestamp": "1792627200",
+    "values": [
+     {
+      "query": "Micron Technology",
+      "value": "19",
+      "extracted_value": 19
+     }
+    ]
+   },
+   {
+    "date": "Oct 23, 2026",
+    "timestamp": "1792713600",
+    "values": [
+     {
+      "query": "Micron Technology",
+      "value": "22",
+      "extracted_value": 22
+     }
+    ]
+   },
+   {
+    "date": "Oct 24, 2026",
+    "timestamp": "1792800000",
+    "values": [
+     {
+      "query": "Micron Technology",
+      "value": "25",
+      "extracted_value": 25
+     }
+    ]
+   },
+   {
+    "date": "Oct 25, 2026",
+    "timestamp": "1792886400",
+    "values": [
+     {
+      "query": "Micron Technology",
+      "value": "24",
+      "extracted_value": 24
+     }
+    ]
+   },
+   {
+    "date": "Oct 26, 2026",
+    "timestamp": "1792972800",
+    "values": [
+     {
+      "query": "Micron Technology",
+      "value": "23",
+      "extracted_value": 23
+     }
+    ]
+   },
+   {
+    "date": "Oct 27, 2026",
+    "timestamp": "1793059200",
+    "values": [
+     {
+      "query": "Micron Technology",
+      "value": "30",
+      "extracted_value": 30
+     }
+    ]
+   },
+   {
+    "date": "Oct 28, 2026",
+    "timestamp": "1793145600",
+    "values": [
+     {
+      "query": "Micron Technology",
+      "value": "41",
+      "extracted_value": 41
+     }
+    ]
+   },
+   {
+    "date": "Oct 29, 2026",
+    "timestamp": "1793232000",
+    "values": [
+     {
+      "query": "Micron Technology",
+      "value": "55",
+      "extracted_value": 55
+     }
+    ]
+   },
+   {
+    "date": "Oct 30, 2026",
+    "timestamp": "1793318400",
+    "values": [
+     {
+      "query": "Micron Technology",
+      "value": "100",
+      "extracted_value": 100
+     }
+    ]
+   },
+   {
+    "date": "Oct 31, 2026",
+    "timestamp": "1793404800",
+    "values": [
+     {
+      "query": "Micron Technology",
+      "value": "72",
+      "extracted_value": 72
+     }
+    ]
+   },
+   {
+    "date": "Nov 1, 2026",
+    "timestamp": "1793491200",
+    "values": [
+     {
+      "query": "Micron Technology",
+      "value": "60",
+      "extracted_value": 60
+     }
+    ]
+   },
+   {
+    "date": "Nov 2, 2026",
+    "timestamp": "1793577600",
+    "values": [
+     {
+      "query": "Micron Technology",
+      "value": "52",
+      "extracted_value": 52
+     }
+    ]
+   },
+   {
+    "date": "Nov 3, 2026",
+    "timestamp": "1793664000",
+    "values": [
+     {
+      "query": "Micron Technology",
+      "value": "47",
+      "extracted_value": 47
+     }
+    ]
+   },
+   {
+    "date": "Nov 4, 2026",
+    "timestamp": "1793750400",
+    "values": [
+     {
+      "query": "Micron Technology",
+      "value": "44",
+      "extracted_value": 44
+     }
+    ]
+   },
+   {
+    "date": "Nov 5, 2026",
+    "timestamp": "1793836800",
+    "values": [
+     {
+      "query": "Micron Technology",
+      "value": "41",
+      "extracted_value": 41
+     }
+    ]
+   },
+   {
+    "date": "Nov 6, 2026",
+    "timestamp": "1793923200",
+    "values": [
+     {
+      "query": "Micron Technology",
+      "value": "40",
+      "extracted_value": 40
+     }
+    ]
+   },
+   {
+    "date": "Nov 7, 2026",
+    "timestamp": "1794009600",
+    "values": [
+     {
+      "query": "Micron Technology",
+      "value": "38",
+      "extracted_value": 38
+     }
+    ]
+   },
+   {
+    "date": "Nov 8, 2026",
+    "timestamp": "1794096000",
+    "values": [
+     {
+      "query": "Micron Technology",
+      "value": "35",
+      "extracted_value": 35
+     }
+    ]
+   },
+   {
+    "date": "Nov 9, 2026",
+    "timestamp": "1794182400",
+    "values": [
+     {
+      "query": "Micron Technology",
+      "value": "33",
+      "extracted_value": 33
+     }
+    ]
+   },
+   {
+    "date": "Nov 10, 2026",
+    "timestamp": "1794268800",
+    "values": [
+     {
+      "query": "Micron Technology",
+      "value": "34",
+      "extracted_value": 34
+     }
+    ]
+   },
+   {
+    "date": "Nov 11, 2026",
+    "timestamp": "1794355200",
+    "values": [
+     {
+      "query": "Micron Technology",
+      "value": "36",
+      "extracted_value": 36
+     }
+    ]
+   },
+   {
+    "date": "Nov 12, 2026",
+    "timestamp": "1794441600",
+    "values": [
+     {
+      "query": "Micron Technology",
+      "value": "31",
+      "extracted_value": 31
+     }
+    ]
+   },
+   {
+    "date": "Nov 13, 2026",
+    "timestamp": "1794528000",
+    "values": [
+     {
+      "query": "Micron Technology",
+      "value": "29",
+      "extracted_value": 29
+     }
+    ]
+   },
+   {
+    "date": "Nov 14, 2026",
+    "timestamp": "1794614400",
+    "values": [
+     {
+      "query": "Micron Technology",
+      "value": "30",
+      "extracted_value": 30
+     }
+    ]
+   },
+   {
+    "date": "Nov 15, 2026",
+    "timestamp": "1794700800",
+    "values": [
+     {
+      "query": "Micron Technology",
+      "value": "28",
+      "extracted_value": 28
+     }
+    ]
+   },
+   {
+    "date": "Nov 16, 2026",
+    "timestamp": "1794787200",
+    "values": [
+     {
+      "query": "Micron Technology",
+      "value": "27",
+      "extracted_value": 27
+     }
+    ]
+   },
+   {
+    "date": "Nov 17, 2026",
+    "timestamp": "1794873600",
+    "values": [
+     {
+      "query": "Micron Technology",
+      "value": "26",
+      "extracted_value": 26
+     }
+    ]
+   },
+   {
+    "date": "Nov 18, 2026",
+    "timestamp": "1794960000",
+    "values": [
+     {
+      "query": "Micron Technology",
+      "value": "64",
+      "extracted_value": 64
+     }
+    ],
+    "partial_data": true
+   }
+  ]
+ }
+}

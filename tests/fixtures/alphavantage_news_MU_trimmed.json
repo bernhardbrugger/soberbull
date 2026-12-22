@@ -1,0 +1,244 @@
+{
+ "feed": [
+  {
+   "title": "Chip makers lead a weak day as a sector fund drops",
+   "url": "https://news.example/1",
+   "time_published": "20261030T223730",
+   "source": "Example Wire 2",
+   "source_domain": "Example Wire 2",
+   "ticker_sentiment": [
+    {
+     "ticker": "AMD",
+     "relevance_score": "1.000000",
+     "ticker_sentiment_score": "-0.322631",
+     "ticker_sentiment_label": "Somewhat-Bearish"
+    },
+    {
+     "ticker": "INTC",
+     "relevance_score": "0.982792",
+     "ticker_sentiment_score": "-0.446686",
+     "ticker_sentiment_label": "Bearish"
+    },
+    {
+     "ticker": "MU",
+     "relevance_score": "0.762362",
+     "ticker_sentiment_score": "-0.209366",
+     "ticker_sentiment_label": "Somewhat-Bearish"
+    },
+    {
+     "ticker": "NVDA",
+     "relevance_score": "0.695829",
+     "ticker_sentiment_score": "-0.189992",
+     "ticker_sentiment_label": "Somewhat-Bearish"
+    }
+   ]
+  },
+  {
+   "title": "Why one chip maker fell sharply today",
+   "url": "https://news.example/2",
+   "time_published": "20261030T221819",
+   "source": "Example Wire 3",
+   "source_domain": "Example Wire 3",
+   "ticker_sentiment": [
+    {
+     "ticker": "INTC",
+     "relevance_score": "1.000000",
+     "ticker_sentiment_score": "-0.703487",
+     "ticker_sentiment_label": "Bearish"
+    },
+    {
+     "ticker": "AMD",
+     "relevance_score": "0.736636",
+     "ticker_sentiment_score": "-0.311804",
+     "ticker_sentiment_label": "Somewhat-Bearish"
+    },
+    {
+     "ticker": "MU",
+     "relevance_score": "0.685709",
+     "ticker_sentiment_score": "-0.319821",
+     "ticker_sentiment_label": "Somewhat-Bearish"
+    },
+    {
+     "ticker": "AVGO",
+     "relevance_score": "0.621518",
+     "ticker_sentiment_score": "-0.346081",
+     "ticker_sentiment_label": "Somewhat-Bearish"
+    },
+    {
+     "ticker": "DELL",
+     "relevance_score": "0.598367",
+     "ticker_sentiment_score": "-0.219011",
+     "ticker_sentiment_label": "Somewhat-Bearish"
+    }
+   ]
+  },
+  {
+   "title": "Chip maker picks a site for a new plant",
+   "url": "https://news.example/3",
+   "time_published": "20261030T201131",
+   "source": "Example Wire 4",
+   "source_domain": "Example Wire 4",
+   "ticker_sentiment": [
+    {
+     "ticker": "TSM",
+     "relevance_score": "1.000000",
+     "ticker_sentiment_score": "0.415819",
+     "ticker_sentiment_label": "Bullish"
+    },
+    {
+     "ticker": "AMD",
+     "relevance_score": "0.640377",
+     "ticker_sentiment_score": "0.217126",
+     "ticker_sentiment_label": "Somewhat-Bullish"
+    },
+    {
+     "ticker": "MU",
+     "relevance_score": "0.605732",
+     "ticker_sentiment_score": "0.217373",
+     "ticker_sentiment_label": "Somewhat-Bullish"
+    },
+    {
+     "ticker": "INTC",
+     "relevance_score": "0.639713",
+     "ticker_sentiment_score": "0.241020",
+     "ticker_sentiment_label": "Somewhat-Bullish"
+    },
+    {
+     "ticker": "NVDA",
+     "relevance_score": "0.632024",
+     "ticker_sentiment_score": "0.224605",
+     "ticker_sentiment_label": "Somewhat-Bullish"
+    }
+   ]
+  },
+  {
+   "title": "Inverse memory maker fund, tokenized",
+   "url": "https://news.example/4",
+   "time_published": "20261030T191027",
+   "source": "Example Wire 1",
+   "source_domain": "Example Wire 1",
+   "ticker_sentiment": [
+    {
+     "ticker": "SKDD",
+     "relevance_score": "1.000000",
+     "ticker_sentiment_score": "-0.166981",
+     "ticker_sentiment_label": "Somewhat-Bearish"
+    },
+    {
+     "ticker": "MU",
+     "relevance_score": "0.641683",
+     "ticker_sentiment_score": "-0.107609",
+     "ticker_sentiment_label": "Neutral"
+    }
+   ]
+  },
+  {
+   "title": "Leveraged memory maker fund, tokenized: price in pesos",
+   "url": "https://news.example/5",
+   "time_published": "20261030T191014",
+   "source": "Example Wire 2",
+   "source_domain": "Example Wire 2",
+   "ticker_sentiment": [
+    {
+     "ticker": "SKUU",
+     "relevance_score": "1.000000",
+     "ticker_sentiment_score": "0.182285",
+     "ticker_sentiment_label": "Somewhat-Bullish"
+    },
+    {
+     "ticker": "MU",
+     "relevance_score": "0.646100",
+     "ticker_sentiment_score": "0.185748",
+     "ticker_sentiment_label": "Somewhat-Bullish"
+    }
+   ]
+  },
+  {
+   "title": "Machine maker moved down on the day: a full look",
+   "url": "https://news.example/6",
+   "time_published": "20261030T181944",
+   "source": "Example Wire 3",
+   "source_domain": "Example Wire 3",
+   "ticker_sentiment": [
+    {
+     "ticker": "CAT",
+     "relevance_score": "1.000000",
+     "ticker_sentiment_score": "-0.629038",
+     "ticker_sentiment_label": "Bearish"
+    },
+    {
+     "ticker": "AMZN",
+     "relevance_score": "0.637708",
+     "ticker_sentiment_score": "-0.611857",
+     "ticker_sentiment_label": "Bearish"
+    },
+    {
+     "ticker": "MU",
+     "relevance_score": "0.630594",
+     "ticker_sentiment_score": "-0.645598",
+     "ticker_sentiment_label": "Bearish"
+    }
+   ]
+  },
+  {
+   "title": "Resort operator writes to its shareholders before a vote",
+   "url": "https://news.example/7",
+   "time_published": "20261030T175652",
+   "source": "Example Wire 4",
+   "source_domain": "Example Wire 4",
+   "ticker_sentiment": [
+    {
+     "ticker": "MTN",
+     "relevance_score": "1.000000",
+     "ticker_sentiment_score": "0.181042",
+     "ticker_sentiment_label": "Somewhat-Bullish"
+    },
+    {
+     "ticker": "ORCL",
+     "relevance_score": "0.560526",
+     "ticker_sentiment_score": "0.209194",
+     "ticker_sentiment_label": "Somewhat-Bullish"
+    },
+    {
+     "ticker": "MU",
+     "relevance_score": "0.522499",
+     "ticker_sentiment_score": "-0.181019",
+     "ticker_sentiment_label": "Somewhat-Bearish"
+    }
+   ]
+  },
+  {
+   "title": "Fund price, quote and news",
+   "url": "https://news.example/8",
+   "time_published": "20261030T175423",
+   "source": "Example Wire 1",
+   "source_domain": "Example Wire 1",
+   "ticker_sentiment": [
+    {
+     "ticker": "ZJUN",
+     "relevance_score": "1.000000",
+     "ticker_sentiment_score": "-0.076368",
+     "ticker_sentiment_label": "Neutral"
+    },
+    {
+     "ticker": "NVDA",
+     "relevance_score": "0.649033",
+     "ticker_sentiment_score": "-0.345759",
+     "ticker_sentiment_label": "Somewhat-Bearish"
+    },
+    {
+     "ticker": "MU",
+     "relevance_score": "0.639759",
+     "ticker_sentiment_score": "-0.335564",
+     "ticker_sentiment_label": "Somewhat-Bearish"
+    },
+    {
+     "ticker": "AMD",
+     "relevance_score": "0.640490",
+     "ticker_sentiment_score": "-0.318537",
+     "ticker_sentiment_label": "Somewhat-Bearish"
+    }
+   ]
+  }
+ ]
+}

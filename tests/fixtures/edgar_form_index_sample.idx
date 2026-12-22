@@ -1,0 +1,15 @@
+Description:           Daily Index of EDGAR Dissemination Feed by Form Type
+Last Data Received:    Jul 15, 2026
+Comments:              webmaster@sec.gov
+Anonymous FTP:         ftp://ftp.sec.gov/edgar/
+(hand-made sample in the documented layout; not a real day)
+
+Form Type   Company Name                                                  CIK         Date Filed  File Name
+---------------------------------------------------------------------------------------------------------------------------------------------
+4           MICRON TECHNOLOGY INC                                         723125      20260715    edgar/data/723125/0001111111-26-000101.txt
+4           TAN LIP BU                                                    1008463     20260715    edgar/data/1008463/0001111111-26-000101.txt
+4           INTEL CORP                                                    50863       20260715    edgar/data/50863/0001111111-26-000102.txt
+4/A         INTEL CORP                                                    50863       20260715    edgar/data/50863/0001111111-26-000103.txt
+8-K         MICRON TECHNOLOGY INC                                         723125      20260715    edgar/data/723125/0001111111-26-000104.txt
+SC 13D      SOME FUND LP                                                  999999      20260715    edgar/data/999999/0001111111-26-000105.txt
+4           3M CO                                                         66740       20260715    edgar/data/66740/0001111111-26-000106.txt

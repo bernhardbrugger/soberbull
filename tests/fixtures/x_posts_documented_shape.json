@@ -1,0 +1,44 @@
+{
+ "data": [
+  {
+   "id": "1850000000000000003",
+   "created_at": "2026-11-23T14:05:00.000Z",
+   "text": "Watching $NVDA and $ACMEX today.\nNot advice.",
+   "entities": {
+    "cashtags": [
+     {
+      "start": 9,
+      "end": 14,
+      "tag": "NVDA"
+     },
+     {
+      "start": 19,
+      "end": 25,
+      "tag": "ACMEX"
+     }
+    ]
+   }
+  },
+  {
+   "id": "1850000000000000002",
+   "created_at": "2026-11-22T09:00:00.000Z",
+   "text": "No tickers here, just rates."
+  },
+  {
+   "id": "1850000000000000001",
+   "created_at": "2026-11-21T09:00:00.000Z",
+   "text": "late to $ZZZ and $zzz again"
+  },
+  {
+   "id": "bad",
+   "created_at": "2026-11-21T09:00:00.000Z",
+   "text": "broken id"
+  },
+  {
+   "created_at": "x"
+  }
+ ],
+ "meta": {
+  "result_count": 5
+ }
+}

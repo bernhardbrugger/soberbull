@@ -1,0 +1,208 @@
+{
+ "entries": [
+  {
+   "date": "2026-11-13",
+   "bullish_pct": 45,
+   "bearish_pct": 55,
+   "headline": "Retail traders split between catching knives and taking profits",
+   "top": [
+    {
+     "ticker": "NVDA",
+     "rank": 1,
+     "mentions": 1435,
+     "bullish_pct": 45
+    },
+    {
+     "ticker": "AMD",
+     "rank": 2,
+     "mentions": 373,
+     "bullish_pct": 70
+    },
+    {
+     "ticker": "MSFT",
+     "rank": 3,
+     "mentions": 314,
+     "bullish_pct": 40
+    },
+    {
+     "ticker": "NBIS",
+     "rank": 4,
+     "mentions": 196,
+     "bullish_pct": 50
+    },
+    {
+     "ticker": "MU",
+     "rank": 5,
+     "mentions": 103,
+     "bullish_pct": 50
+    },
+    {
+     "ticker": "DTE",
+     "rank": 6,
+     "mentions": 78,
+     "bullish_pct": 50
+    },
+    {
+     "ticker": "HR",
+     "rank": 7,
+     "mentions": 67,
+     "bullish_pct": 50
+    },
+    {
+     "ticker": "IT",
+     "rank": 8,
+     "mentions": 57,
+     "bullish_pct": 50
+    },
+    {
+     "ticker": "TSLA",
+     "rank": 9,
+     "mentions": 53,
+     "bullish_pct": 60
+    },
+    {
+     "ticker": "GOOG",
+     "rank": 10,
+     "mentions": 52,
+     "bullish_pct": 35
+    }
+   ]
+  },
+  {
+   "date": "2026-11-16",
+   "bullish_pct": 0,
+   "bearish_pct": 0,
+   "headline": "No clear retail leader today",
+   "top": [
+    {
+     "ticker": "NVDA",
+     "rank": 1,
+     "mentions": 1200,
+     "bullish_pct": 50
+    },
+    {
+     "ticker": "MU",
+     "rank": 2,
+     "mentions": 114,
+     "bullish_pct": 50
+    },
+    {
+     "ticker": "AMD",
+     "rank": 3,
+     "mentions": 102,
+     "bullish_pct": 50
+    },
+    {
+     "ticker": "NBIS",
+     "rank": 4,
+     "mentions": 99,
+     "bullish_pct": 50
+    },
+    {
+     "ticker": "GOOGL",
+     "rank": 5,
+     "mentions": 89,
+     "bullish_pct": 50
+    },
+    {
+     "ticker": "ASTS",
+     "rank": 6,
+     "mentions": 78,
+     "bullish_pct": 50
+    },
+    {
+     "ticker": "GOOG",
+     "rank": 7,
+     "mentions": 67,
+     "bullish_pct": 50
+    },
+    {
+     "ticker": "SPCX",
+     "rank": 8,
+     "mentions": 67,
+     "bullish_pct": 50
+    },
+    {
+     "ticker": "SNDK",
+     "rank": 9,
+     "mentions": 64,
+     "bullish_pct": 50
+    },
+    {
+     "ticker": "AAPL",
+     "rank": 10,
+     "mentions": 53,
+     "bullish_pct": 50
+    }
+   ]
+  },
+  {
+   "date": "2026-11-20",
+   "bullish_pct": 25,
+   "bearish_pct": 65,
+   "headline": "Retail buyers run for cover as broad tech pullbacks deepen.",
+   "top": [
+    {
+     "ticker": "NVDA",
+     "rank": 1,
+     "mentions": 1501,
+     "bullish_pct": 55
+    },
+    {
+     "ticker": "AMD",
+     "rank": 2,
+     "mentions": 328,
+     "bullish_pct": 35
+    },
+    {
+     "ticker": "MU",
+     "rank": 3,
+     "mentions": 236,
+     "bullish_pct": 40
+    },
+    {
+     "ticker": "SNDK",
+     "rank": 4,
+     "mentions": 186,
+     "bullish_pct": 50
+    },
+    {
+     "ticker": "GOOG",
+     "rank": 5,
+     "mentions": 181,
+     "bullish_pct": 50
+    },
+    {
+     "ticker": "SO",
+     "rank": 6,
+     "mentions": 147,
+     "bullish_pct": 50
+    },
+    {
+     "ticker": "NBIS",
+     "rank": 7,
+     "mentions": 124,
+     "bullish_pct": 40
+    },
+    {
+     "ticker": "PUMP",
+     "rank": 8,
+     "mentions": 117,
+     "bullish_pct": 50
+    },
+    {
+     "ticker": "GOOGL",
+     "rank": 9,
+     "mentions": 109,
+     "bullish_pct": 60
+    },
+    {
+     "ticker": "AAPL",
+     "rank": 10,
+     "mentions": 97,
+     "bullish_pct": 50
+    }
+   ]
+  }
+ ]
+}

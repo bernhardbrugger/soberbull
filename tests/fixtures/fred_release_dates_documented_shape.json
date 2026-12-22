@@ -1,0 +1,21 @@
+{
+  "_note": "HAND-MADE from FRED's documented answer of fred/releases/dates (realtime_start, realtime_end, count, release_dates with release_id, release_name, date). Not a recorded answer: the names and dates are invented for the tests. Never read against the live service.",
+  "realtime_start": "2026-12-16",
+  "realtime_end": "2027-01-31",
+  "order_by": "release_date",
+  "sort_order": "asc",
+  "count": 9,
+  "offset": 0,
+  "limit": 1000,
+  "release_dates": [
+    {"release_id": 101, "release_name": "FOMC Press Release", "date": "2026-12-16"},
+    {"release_id": 180, "release_name": "Unemployment Insurance Weekly Claims Report", "date": "2026-12-17"},
+    {"release_id": 10, "release_name": "Consumer Price Index", "date": "2027-01-13"},
+    {"release_id": 50, "release_name": "Employment Situation", "date": "2027-01-08"},
+    {"release_id": 53, "release_name": "Gross Domestic Product", "date": "2027-01-28"},
+    {"release_id": 9, "release_name": "Advance Monthly Sales for Retail and Food Services", "date": "2027-01-15"},
+    {"release_id": 77, "release_name": "H.15 Selected Interest Rates", "date": "2027-01-04"},
+    {"release_id": 50, "release_name": "Employment Situation", "date": "not a date"},
+    {"release_id": 192, "release_name": "Job Openings and Labor Turnover Survey", "date": "2027-01-05"}
+  ]
+}

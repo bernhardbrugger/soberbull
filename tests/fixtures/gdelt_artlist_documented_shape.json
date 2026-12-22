@@ -1,0 +1,7 @@
+{
+  "articles": [
+    {"url": "https://example.com/a", "title": "Example headline one", "seendate": "20261029T143000Z", "domain": "example.com", "language": "English", "sourcecountry": "United States"},
+    {"url": "https://example.org/b", "title": "Example headline two", "seendate": "20261029T090000Z", "domain": "example.org", "language": "English", "sourcecountry": "United Kingdom"},
+    {"url": "https://example.net/c", "title": "Broken date", "seendate": "not-a-date", "domain": "example.net"}
+  ]
+}

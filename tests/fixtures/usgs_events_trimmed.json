@@ -1,0 +1,110 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": "us7000tuxy",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.4694,
+     34.4807,
+     48.525
+    ]
+   },
+   "properties": {
+    "mag": 5.3,
+    "place": "81 km SSE of Palekastro, Greece",
+    "time": 1793638157895,
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000tuxy",
+    "title": "M 5.3 - 81 km SSE of Palekastro, Greece",
+    "type": "earthquake",
+    "magType": "mb"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "us7000tuxg",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -78.5994,
+     -10.1699,
+     67.239
+    ]
+   },
+   "properties": {
+    "mag": 5.1,
+    "place": "50 km WSW of Huarmey, Peru",
+    "time": 1793633293954,
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000tuxg",
+    "title": "M 5.1 - 50 km WSW of Huarmey, Peru",
+    "type": "earthquake",
+    "magType": "mb"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "us7000tuuy",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     124.6476,
+     1.392,
+     196.646
+    ]
+   },
+   "properties": {
+    "mag": 5.1,
+    "place": "19 km WNW of Tomohon, Indonesia",
+    "time": 1793607194014,
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000tuuy",
+    "title": "M 5.1 - 19 km WNW of Tomohon, Indonesia",
+    "type": "earthquake",
+    "magType": "mb"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "us7000tut4",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -177.7236,
+     -31.2244,
+     10
+    ]
+   },
+   "properties": {
+    "mag": 5.1,
+    "place": "Kermadec Islands region",
+    "time": 1793582296369,
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000tut4",
+    "title": "M 5.1 - Kermadec Islands region",
+    "type": "earthquake",
+    "magType": "mb"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "us7000tusv",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     129.9514,
+     -6.9205,
+     93.548
+    ]
+   },
+   "properties": {
+    "mag": 5.1,
+    "place": "Banda Sea",
+    "time": 1793580790555,
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000tusv",
+    "title": "M 5.1 - Banda Sea",
+    "type": "earthquake",
+    "magType": "mb"
+   }
+  }
+ ]
+}
