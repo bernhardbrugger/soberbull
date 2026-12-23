@@ -300,7 +300,7 @@ def make_context(token: str, providers: Providers | None = None) -> Context:
             f'<body class="d-{prefs["density"]}{" live" if live else ""}{" wide" if wide else ""}"'
             f"{working}>"
             '<a class="skip" href="#main">Skip to content</a>'
-            f'<header><div class="bar"><div class="brand">{brand.LOGO}SOBER<span>BULL</span></div>'
+            f'<header><div class="bar"><a class="brand" href="/" title="Your desk">{brand.LOGO}SOBER<span>BULL</span></a>'
             f'<nav aria-label="Primary">{tabs}</nav>'
             '<form class="hsearch" method="get" action="/search" role="search">'
             '<input type="search" name="q" maxlength="200" placeholder="Find a stock or ask" '

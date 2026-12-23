@@ -18,6 +18,7 @@ from .hero import RANGES, range_days, ranges_html
 from .ideas_view import today_html as ideas_html
 from .industries_view import today_html as industries_html
 from .outlook_view import line_html
+from .pulse_view import pulse_html
 from .widgets import avatar, chip, esc, kpi, open_link, price_chart, spark
 
 QUESTIONS = (
@@ -298,7 +299,10 @@ def watch_html(t: today.Today) -> str:
 
 
 def _cell(name: str, body: str) -> str:
-    return f'<section class="tdcell td-{name}">{body}</section>'
+    anchor = (
+        ' id="w-coming_up"' if name == "ahead" else ""
+    )  # where "All dates" goes, as on the desk
+    return f'<section class="tdcell td-{name}"{anchor}>{body}</section>'
 
 
 def page_body(t: today.Today, note, now: datetime | None = None, active: str = TODAY_RANGE) -> str:
@@ -323,7 +327,7 @@ def page_body(t: today.Today, note, now: datetime | None = None, active: str = T
         ]
     )
     return (
-        f'{head}{ask_html()}<div class="tdgrid">{grid}</div>'
+        f'{head}{pulse_html(t.pulse)}{ask_html()}<div class="tdgrid">{grid}</div>'
         '<p class="updaterow"><a class="button ghost" href="/portfolio">Full portfolio</a>'
         '<a class="button ghost" href="/brief">Morning brief</a>'
         '<a class="button ghost" href="/">Your desk</a></p>'

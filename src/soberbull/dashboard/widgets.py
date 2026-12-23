@@ -8,6 +8,8 @@ import zlib
 from datetime import UTC, datetime
 from urllib.parse import urlsplit
 
+import pandas as pd
+
 from .. import (
     morning,
     readable,
@@ -127,6 +129,20 @@ MARK_STYLE = {
 }
 
 
+CHART_KEY = (
+    '<p class="meta ckey"><i class="ckhalo"></i>The shaded trail is the room of an ordinary day; '
+    '<i class="ckhot"></i>the line lights up on days that left it.</p>'
+)
+ORDINARY = 2.0  # usual days: a move beyond this many left the ordinary
+HOT_MIN = 0.015  # a smaller move is never lit, however calm the days before it were
+LEVEL_ROOM = 0.25  # a level this share of the picture outside it is still brought in
+
+
+def usual_day(close):
+    """The spread of daily moves over the 60 days before each day (20 are enough to start)."""
+    return close.pct_change().rolling(60, min_periods=20).std(ddof=1).shift(1)
+
+
 def _linked(why: str, day, title: str, inner: str) -> str:
     """One chart mark with its hover text; a link to the report of `day` when `why` names a
     symbol (a link in an SVG needs its own label, so a keyboard and a reader can use it)."""
@@ -150,6 +166,7 @@ def price_chart(
     why: str = "",
     lines: dict | None = None,
     band: tuple | None = None,
+    levels=(),
 ) -> str:
     """The closing prices of the last `days` bars as an inline SVG line chart (numbers only; no
     script). The benchmark is rebased to the first price, dashed. `marks` are (date, kind, text)
@@ -158,7 +175,9 @@ def price_chart(
     every tick and dot links to the answer to "Why did it move?" for that day. `lines` maps a name
     to (series, colour) and `band` is (lower, upper): indicator drawings in groups `ind ind-<name>`,
     clipped to the plot and hidden until the page's style turns them on. The y range follows the
-    price (and benchmark), never an indicator, so a toggle does not move the picture."""
+    price (and benchmark), never an indicator, so a toggle does not move the picture. The line is
+    neutral: a trail shows the room of an ordinary day around the close before it, and only a move
+    beyond it is lit, green or red. `levels` are (price, text) lines of your own, such as your cost."""
     series = close.dropna().tail(days)
     if len(series) < 2:
         return ""
@@ -172,10 +191,22 @@ def price_chart(
             base = b / float(b.iloc[0]) * float(series.iloc[0])
             lo, hi = min(lo, float(base.min())), max(hi, float(base.max()))
     span = (hi - lo) or 1.0
+    room = span * LEVEL_ROOM
+    levels = [(v, text) for v, text in levels if lo - room <= v <= hi + room]
+    lo, hi = min([lo, *[v for v, _ in levels]]), max([hi, *[v for v, _ in levels]])
+    span = (hi - lo) or 1.0
     lo, hi = lo - span * 0.04, hi + span * 0.04
     span = hi - lo
-    kind = "up" if series.iloc[-1] >= series.iloc[0] else "down"
-    colour = "var(--ok)" if kind == "up" else "var(--bad)"
+    whole = close.dropna()
+    usual = usual_day(whole).reindex(series.index)
+    before = whole.shift(1).reindex(series.index)
+    halo = pd.DataFrame(
+        {"low": before * (1 - ORDINARY * usual), "high": before * (1 + ORDINARY * usual)}
+    ).dropna()
+    moves = whole.pct_change().reindex(series.index)
+    lit = (moves.abs() > ORDINARY * usual) & (moves.abs() >= HOT_MIN)
+    hot = [(at[d], moves[d] > 0) for d in series.index[lit] if at[d] > 0]
+    last = float(series.iloc[-1])
     description = f"{label}, last {len(series)} days"
 
     def draw(w: int, h: int, left: int, right: int, font: int, css: str) -> str:
@@ -190,15 +221,43 @@ def price_chart(
             return top + (h - top - bottom) * (1 - (v - lo) / span)
 
         pts = " ".join(f"{x(i):.1f},{y(float(v)):.1f}" for i, v in enumerate(series))
-        grid = ""
+        grid = trail = lights = rules = ""
+        clip = "pc-" + css.replace(" ", "-")
+        if len(halo) >= 2:
+            rim = [f"{x(at[d]):.1f},{y(float(v)):.1f}" for d, v in halo["high"].items()]
+            rim += [f"{x(at[d]):.1f},{y(float(v)):.1f}" for d, v in halo["low"][::-1].items()]
+            trail = f'<polygon class="halo" clip-path="url(#{clip})" points="{" ".join(rim)}"/>'
+        for up in (True, False):
+            steps = "".join(
+                f"M{x(i - 1):.1f} {y(float(series.iloc[i - 1])):.1f}"
+                f"L{x(i):.1f} {y(float(series.iloc[i])):.1f}"
+                for i, rose in hot
+                if rose == up
+            )
+            if steps:
+                lights += f'<path class="lit {"up" if up else "down"}" d="{steps}"/>'
+        for v, text in levels:
+            rules += (
+                f'<g class="level"><line x1="{left}" x2="{w - right}" y1="{y(v):.1f}" '
+                f'y2="{y(v):.1f}"/><text x="{left + 4}" y="{y(v) - 5:.1f}" '
+                f'font-size="{font}">{esc(text)} {v:,.2f}</text></g>'
+            )
+        tag = (
+            f'<g class="lasttag"><rect x="{w - right + 2}" y="{y(last) - 9:.1f}" '
+            f'width="{right - 4}" height="18" rx="9"/><text x="{w - right / 2:.1f}" '
+            f'y="{y(last) + 4:.1f}" text-anchor="middle" font-size="{font}">{last:,.2f}</text></g>'
+        )
         for k in range(5):
             v = lo + span * k / 4
             grid += (
                 f'<line x1="{left}" x2="{w - right}" y1="{y(v):.1f}" y2="{y(v):.1f}" '
                 'style="stroke:var(--line)" stroke-width="1"/>'
-                f'<text x="{w - right + 6}" y="{y(v) + 4:.1f}" style="fill:var(--muted)" '
-                f'font-size="{font}">{v:,.2f}</text>'
             )
+            if abs(y(v) - y(last)) > 15:  # the last price has its own tag there
+                grid += (
+                    f'<text x="{w - right + 6}" y="{y(v) + 4:.1f}" style="fill:var(--muted)" '
+                    f'font-size="{font}">{v:,.2f}</text>'
+                )
         axis = (
             f'<text x="{left}" y="{h - 8}" style="fill:var(--muted)" font-size="{font}">'
             f"{xs[0]:%Y-%m-%d}</text>"
@@ -225,29 +284,38 @@ def price_chart(
                 why,
                 series.index[min(pos, len(xs) - 1)],
                 f"{day:%Y-%m-%d} {mark_label}: {text}",
-                f'<line x1="{x(pos):.1f}" x2="{x(pos):.1f}" y1="{top}" y2="{h - bottom}" '
-                f'style="stroke:{color}" stroke-opacity=".28" stroke-width="1"/>'
+                f'<line class="stem" x1="{x(pos):.1f}" x2="{x(pos):.1f}" y1="{top}" '
+                f'y2="{h - bottom}" style="stroke:{color}" stroke-width="1"/>'
                 f'<polygon points="{x(pos) - 4:.1f},{h - bottom + 9} {x(pos) + 4:.1f},'
                 f'{h - bottom + 9} {x(pos):.1f},{h - bottom + 1}" style="fill:{color}"/>'
                 f'<rect x="{x(pos) - 7:.1f}" y="{h - bottom}" width="14" height="14" '
                 'fill="transparent"/>',
             )
+        named: list[tuple[float, float]] = []
         for when, change, _z in moments:
             if when not in at:
                 continue
             i = at[when]
+            dot_y = y(float(series.loc[when]))
+            word_x = min(max(x(i), left + 22), w - right - 22)
+            word_y = max(dot_y - 13, top + font) if change > 0 else min(dot_y + 22, h - bottom - 4)
+            word = ""
+            if all(abs(word_x - a) > 46 or abs(word_y - b) > font + 2 for a, b in named):
+                named.append((word_x, word_y))
+                word = (
+                    f'<text class="mword" x="{word_x:.1f}" y="{word_y:.1f}" text-anchor="middle" '
+                    f'font-size="{font + 1}">{readable.signed(change * 100, 1)}%</text>'
+                )
             ticks += _linked(
                 why,
                 when,
                 f"{when:%Y-%m-%d}, an unusually large move: {readable.signed(change * 100, 1)}%",
                 f'<circle class="moment" cx="{x(i):.1f}" cy="{y(float(series.loc[when])):.1f}" '
                 f'r="5.5" style="stroke:var(--text);fill:var(--panel)" stroke-width="2"/>'
-                f'<circle cx="{x(i):.1f}" cy="{y(float(series.loc[when])):.1f}" r="13" '
-                'fill="transparent"/>',
+                f'<circle cx="{x(i):.1f}" cy="{dot_y:.1f}" r="13" fill="transparent"/>{word}',
             )
-        clip = "pc-" + css.replace(" ", "-")
         inds = ""
-        if lines or band:
+        if lines or band or trail:
             inds = (
                 f'<clipPath id="{clip}"><rect x="{left}" y="{top}" width="{w - left - right}" '
                 f'height="{h - top - bottom}"/></clipPath>'
@@ -285,13 +353,16 @@ def price_chart(
         return (
             f'<svg class="{css}" viewBox="0 0 {w} {h}" role="img" aria-label="{esc(description)}">'
             f'{grid}{axis}<polygon class="area" points="{left},{h - bottom} {pts} '
-            f'{w - right},{h - bottom}" style="fill:{colour}" fill-opacity=".08"/>{bench_line}'
+            f'{w - right},{h - bottom}" style="fill:var(--text)" fill-opacity=".04"/>'
+            f"{trail}{bench_line}{rules}"
             f'<polyline class="draw" pathLength="1" points="{pts}" fill="none" '
-            f'style="stroke:{colour}" stroke-width="1.8" stroke-linejoin="round"/>{inds}{ticks}</svg>'
+            f'style="stroke:var(--text)" stroke-width="1.8" stroke-linejoin="round"/>'
+            f"{lights}{inds}{ticks}{tag}</svg>"
         )
 
     # a wide canvas for a screen, a narrow one for a phone (the style sheet shows one of them)
-    return draw(820, height, 12, 62, 11, "chart") + draw(400, 250, 8, 62, 11, "chart sm")
+    key = CHART_KEY if len(halo) >= 2 else ""
+    return draw(820, height, 12, 62, 11, "chart") + draw(400, 250, 8, 62, 11, "chart sm") + key
 
 
 def _both_canvases(draw) -> str:

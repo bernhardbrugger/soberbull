@@ -96,11 +96,11 @@ def toggles_html(available: dict[str, bool]) -> str:
 
 
 def wrap(chart: str, close: pd.Series, available: dict[str, bool], days: int = DAYS) -> str:
-    """The chart with its toggles above and the RSI strip below, in one block the style sheet
+    """The chart, the RSI strip and the toggles below them, in one block the style sheet
     reads (`:has` on the checkboxes)."""
     note = (
         '<p class="meta indnote">Averages, the band and RSI describe the past. They are not '
         "signals; nothing here says what comes next.</p>"
     )
     strip = rsi_strip(close, days) if available.get("rsi") else ""
-    return f'<div class="indwrap">{toggles_html(available)}{chart}{strip}{note}</div>'
+    return f'<div class="indwrap">{chart}{strip}{toggles_html(available)}{note}</div>'

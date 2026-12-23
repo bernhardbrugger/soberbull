@@ -88,11 +88,11 @@ def test_the_rsi_strip_marks_the_zones_and_keeps_markup_out_of_its_text():
     assert indicators.rsi_strip(closes(10)) == ""
 
 
-def test_the_symbol_page_has_the_toggles_above_the_chart_and_the_sentence_that_it_is_the_past(
+def test_the_symbol_page_has_the_toggles_below_the_chart_and_the_sentence_that_it_is_the_past(
     client,  # noqa: F811
 ):
     page = client.get("/s/ACMEX").text
     assert page.count('type="checkbox" id="ind-') == 4
-    assert page.index("Add to the chart") < page.index('class="chartbox"')
+    assert page.index("Add to the chart") > page.index('class="chartbox"')
     assert "describe the past" in page and "not signals" in page and "<script" not in page
     assert "rsi-strip" in page

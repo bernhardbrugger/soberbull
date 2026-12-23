@@ -78,6 +78,8 @@ dashboard/ideas_view.py   one idea as HTML (check segments, price against what i
 industry_news.py           news of whole industries from the store: sorts headlines into themes by their words, counts days and outlets per theme, merges copies of one report, group move of the stocks and their peers, part of the portfolio; used by Today, `/industries` and `soberbull industries`
 industry_setup.py          choosing industries: proposals from the SEC codes of your stocks (code -> plain name and search text), writes and removes `[industries.NAME]` in the profile
 dashboard/industries_view.py  one industry as HTML (strip with one square per day), short for Today, long for its page
+pulse.py                   what matters now: at most three facts by a fixed order (`RANK`, then the share of the portfolio) and each stock's last day in its own usual days
+dashboard/pulse_view.py    the first row of Overview and Today (fact cards, the scale of usual days), the small scale on a symbol page
 dashboard/today_view.py    the Today page as a grid of cards (bars, small lines and monograms in CSS and SVG, no script; `page(..., wide=True)` lifts the 1080 px width); dashboard/pages/today.py is `/today` (the first page after the token link), dashboard/pages/more.py is `/more`; `context.NAV` holds the five header places and `context.MORE` the pages behind "More" with one sentence each
 lab.py                     the lab report for one stock from stored prices (bullets, what is missing, text render) and the looks it adds to the ledger
 analytics/compare.py         several histories rebased to 100 on their shared start day, short ones left out and named

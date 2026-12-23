@@ -252,7 +252,7 @@ _ALL = re.compile(
     re.IGNORECASE,
 )
 # elements whose text is not decorated: forms, headings, links, code, quotes and the like
-SKIP = {
+SKIP = {"svg", 
     "a", "abbr", "button", "code", "pre", "h1", "h2", "h3", "h4", "label", "option", "select",
     "summary", "textarea", "title", "style", "script", "blockquote", "th", "kbd",
 }  # fmt: skip
