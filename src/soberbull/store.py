@@ -230,9 +230,8 @@ class Store:
             )
         }
         new = revised = 0
-        for ts, row in bars[COLS].iterrows():
-            day = pd.Timestamp(cast(Any, ts)).strftime("%Y-%m-%d")
-            vals = tuple(float(row[c]) for c in COLS)
+        days = pd.DatetimeIndex(bars.index).strftime("%Y-%m-%d")
+        for day, vals in zip(days, bars[COLS].astype(float).to_numpy().tolist(), strict=True):
             old = latest.get(day)
             if old is not None and all(
                 abs((a or 0.0) - b) <= 1e-9 * max(1.0, abs(b))

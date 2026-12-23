@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import sqlite3
 from pathlib import Path
 
 import pandas as pd
@@ -46,6 +47,22 @@ class FixtureNews:
 @pytest.fixture
 def prices() -> FixturePrices:
     return FixturePrices()
+
+
+@pytest.fixture(autouse=True)
+def _no_waiting_for_the_disk(monkeypatch):
+    """A test's database is thrown away, so nothing in it has to survive a power cut. Waiting for
+    the disk after each of some 27,000 commits took more than half of the time on Windows. Locks,
+    transactions and rollbacks work as before."""
+    connect = sqlite3.connect
+
+    def quick(*args, **kwargs):
+        db = connect(*args, **kwargs)
+        db.execute("PRAGMA synchronous=OFF")
+        db.execute("PRAGMA journal_mode=MEMORY")
+        return db
+
+    monkeypatch.setattr(sqlite3, "connect", quick)
 
 
 @pytest.fixture(autouse=True)
