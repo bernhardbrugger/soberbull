@@ -43,6 +43,7 @@ from .pages import (
     setup,
     symbol,
     today,
+    voices,
 )
 
 
@@ -89,6 +90,7 @@ def create_app(
         today,
         more,
         outlook,
+        voices,
         lab_scripts,  # before lab: /lab/scripts is no ticker
         lab,
         symbol,

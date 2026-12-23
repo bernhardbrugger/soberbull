@@ -64,6 +64,11 @@ MORE = (  # (address, name, what it is for); the pages behind "More"
         "What followed days like the last one, an AI's reading of the news, and its score.",
     ),
     (
+        "/voices",
+        "Voices",
+        "What others say and trade in your stocks, Congress included, and if they were right.",
+    ),
+    (
         "/industries",
         "Your industries",
         "News that concern a whole industry, which themes last, and how much you hold of it.",
@@ -95,6 +100,9 @@ FLASH = {
     "guess-away": "Put away. It still counts as a try.",
     "next-new": "The AI answered. Its reading stays as it is and is scored when its days are over.",
     "next-known": "The AI already answered for this day. The first answer stands.",
+    "voice-on": "Switched on. It is being read now and is part of every collection from here on.",
+    "voice-later": "Switched on. It arrives with the next collection, because one is running now.",
+    "voice-off": "Switched off. What is stored already is kept.",
     "industry-saved": "Industry saved. Its news arrive with the next collection (Refresh data).",
     "industry-removed": "You no longer follow this industry. News already stored are kept.",
     "held": "Position added to your portfolio.",

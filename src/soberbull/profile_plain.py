@@ -84,6 +84,7 @@ def collection_rows(c: Collect, telegram_brief: bool) -> list[tuple[str, str]]:
         ("World events", ", ".join(display(e) for e in c.events) or "none"),
         ("Economic series", "; ".join(series_info(m).label for m in c.macro) or "none"),
         ("News about industries", "off" if c.industry_news == "none" else display(c.industry_news)),
+        ("What others say and trade", ", ".join(display(v) for v in c.voices) or "none"),
         ("Daily limits (free plans)", limits or "none"),
         ("Morning picture on Telegram", "on" if telegram_brief else "off"),
     ]

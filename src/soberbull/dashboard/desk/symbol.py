@@ -14,7 +14,7 @@ from typing import Any
 
 import pandas as pd
 
-from ... import commands, fx, journal, morning, move_report, pulse
+from ... import commands, fx, journal, morning, move_report, pulse, voices
 from ... import profile as profile_mod
 from ...analytics.returns import key_moments
 from ...checks import check_symbol
@@ -38,6 +38,7 @@ from ..symbol_view import (
     price_html,
     thesis_html,
 )
+from ..voices_view import calls_html
 from ..widgets import chip, esc, open_link, price_chart, spark
 from .model import widget
 
@@ -80,6 +81,7 @@ class SymbolData:
     theses: list = field(default_factory=list)  # journal.ThesisView, open and closed
     chatter: list = field(default_factory=list)  # [(source, [{day, rank, mentions, mood}])]
     searches: list = field(default_factory=list)  # [(term, [values oldest first])]
+    voices: Any = None  # voices.Voices: what others said about it or traded
     posts: list = field(default_factory=list)  # posts of followed X accounts that name it
 
 
@@ -186,6 +188,7 @@ def load_symbol(ctx, raw_symbol: str, compare: str = "", back: str = "") -> Symb
             theses=theses,
         )
         data.posts = st.posts_for(sym, 6)
+        data.voices = voices.build(st, prof, now, sym)
         for source in st.attention_sources():
             history = st.attention_history(source, sym, 30)
             if history:
@@ -372,6 +375,20 @@ def sym_posts(d: SymbolData) -> str:
         f'{heading("x", f"What your accounts say about {d.sym}")}<ul class="xposts">{items}</ul>'
         '<p class="meta">Other people\'s words, not facts; a $ticker is only a label. Not a '
         "signal.</p>"
+    )
+
+
+@widget("sym_voices", "Voices", "Attention", "What others said about this symbol, what "
+        "members of Congress traded in it, and what the price did since.", 12, "symbol")  # fmt: skip
+def sym_voices(d: SymbolData) -> str:
+    if d.voices is None or not d.voices.stocks:
+        return ""
+    stock = d.voices.stocks[0]
+    return (
+        f'<h2>Voices, {voices.RECENT_DAYS} days</h2><p class="sub">{esc(voices.stock_words(stock))}.'
+        f"</p>{calls_html(stock.calls, f'Voices on {d.sym}')}"
+        '<p class="meta">Their words and trades, not a signal. '
+        '<a href="/voices">How such voices did</a></p>'
     )
 
 

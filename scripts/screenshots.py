@@ -42,6 +42,7 @@ PAGES = (
     ("scan", "/scan", 1180),
     ("hypotheses", "/hypotheses", 1180),
     ("next", "/next/ACMEX", 1180),
+    ("voices", "/voices", 1180),
     ("journal", "/journal", 800),
 )
 # things to do on a page before it is photographed: ("click", text selector)
@@ -49,7 +50,7 @@ STEPS = {"why": (("click", "text=Explain the move"),)}
 # a picture that starts at an element instead of at the top of the page
 ANCHORS = {"why": "#result", "editor": "#editbar"}
 TOUR = "tour.gif"
-NOT_IN_TOUR = ("editor", "journal")  # the file stays under 1 MB
+NOT_IN_TOUR = ("editor", "voices", "journal")  # the file stays under 1 MB
 TOUR_WIDTH = 920
 TOUR_COLOURS = 128
 TOUR_SECONDS = 3.2

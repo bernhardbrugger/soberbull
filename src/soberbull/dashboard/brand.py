@@ -97,7 +97,7 @@ def accent(key: str) -> str:
     return f"--b:{b.color}" if b else ""
 
 
-# SoberBull's own mark: a bull with half-closed eyes (the files are in docs/brand/)
+# soberbull's own mark: a bull with half-closed eyes
 LOGO = (
     '<svg class="logo" viewBox="0 0 96 96" aria-hidden="true">'
     '<path fill="currentColor" d="M30 33H66C69 45 66 56 60 66L57 78C56 83 53 86 48 86S40 83 39 78L36 66C30 56 27 45 30 33Z"/>'

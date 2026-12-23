@@ -101,6 +101,14 @@ CREATE TABLE IF NOT EXISTS outlooks (
     sent TEXT NOT NULL DEFAULT '',
     UNIQUE (symbol, day)
 );
+CREATE TABLE IF NOT EXISTS voices (
+    source TEXT NOT NULL, id TEXT NOT NULL, symbol TEXT NOT NULL, who TEXT NOT NULL,
+    place TEXT NOT NULL, lean TEXT NOT NULL, day TEXT NOT NULL, acted TEXT NOT NULL,
+    weight TEXT NOT NULL, text TEXT NOT NULL, against TEXT NOT NULL, title TEXT NOT NULL,
+    url TEXT NOT NULL, first_seen TEXT NOT NULL,
+    PRIMARY KEY (source, id)
+);
+CREATE INDEX IF NOT EXISTS voices_symbol ON voices (symbol, day);
 CREATE TABLE IF NOT EXISTS attention_obs (
     source TEXT NOT NULL, day TEXT NOT NULL, symbol TEXT NOT NULL, rank INTEGER,
     mentions INTEGER, upvotes INTEGER, mood REAL, rank_prev INTEGER, mentions_prev INTEGER,
@@ -1111,6 +1119,42 @@ class Store:
             f"SELECT {', '.join(keys)} FROM outlooks {where} ORDER BY at DESC, id DESC", args
         ).fetchall()
         return [dict(zip(keys, r, strict=True)) for r in rows]
+
+    # ── voices: what others said or traded, by the day it became public ─────────────────────
+
+    VOICE_KEYS = ("source", "id", "symbol", "who", "place", "lean", "day", "acted", "weight",
+                  "text", "against", "title", "url")  # fmt: skip
+
+    def save_voices(self, found: list, now: str | None = None) -> int:
+        """Keep voices; returns how many are new. A known one is refreshed (a source may add what
+        speaks against it later), but its day stays: that is what it is measured from."""
+        keys = self.VOICE_KEYS
+        fresh = 0
+        for v in found:
+            cur = self.db.execute(
+                f"INSERT OR IGNORE INTO voices ({', '.join(keys)}, first_seen)"
+                f" VALUES ({','.join('?' * (len(keys) + 1))})",
+                (*(getattr(v, k) for k in keys), now or _now()),
+            )
+            fresh += cur.rowcount
+            if not cur.rowcount:
+                self.db.execute(
+                    "UPDATE voices SET who=?, text=?, against=?, title=?, url=?"
+                    " WHERE source=? AND id=?",
+                    (v.who, v.text, v.against, v.title, v.url, v.source, v.id),
+                )
+        self.db.commit()
+        return fresh
+
+    def voices(self, symbol: str | None = None) -> list[dict]:
+        """Stored voices, newest first (on every stock when `symbol` is None)."""
+        where, args = ("WHERE symbol=?", (symbol.upper(),)) if symbol else ("", ())
+        rows = self.db.execute(
+            f"SELECT {', '.join(self.VOICE_KEYS)} FROM voices {where}"
+            " ORDER BY day DESC, source, who, id",
+            args,
+        ).fetchall()
+        return [dict(zip(self.VOICE_KEYS, r, strict=True)) for r in rows]
 
     # ── the market-wide insider scan: what was listed, what was read, what was bought ───────
 

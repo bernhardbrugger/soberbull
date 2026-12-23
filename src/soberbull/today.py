@@ -26,6 +26,7 @@ from . import (
     pulse,
     reasons,
     registry,
+    voices,
 )
 from . import profile as profile_mod
 from .analytics.portfolio import RISK_RATIO
@@ -97,6 +98,7 @@ class Today:
     reasons: list[reasons.Reason] = field(default_factory=list)  # what fits the large moves
     outlooks: list[outlook.Outlook] = field(default_factory=list)  # and what followed such days
     industries: list[industry_news.Industry] = field(default_factory=list)  # the ones you follow
+    voices: voices.Voices = field(default_factory=voices.Voices)  # what others say and trade
 
 
 def _market(store: Store, prof, sym: str, day: str, now: datetime) -> str:
@@ -322,6 +324,7 @@ def build(
     t.markets = _markets(store, digest)
     t.headlines = _headlines(digest, held)
     t.industries = industry_news.build(store, prof, now, view)[:INDUSTRIES]
+    t.voices = voices.build(store, prof, now)
     views = journal.views(store, prof, now, "open")
     t.ahead = [
         a for a in glance.coming_up(store, prof, views, now, schedule, AHEAD_DAYS)
@@ -435,6 +438,9 @@ def text(t: Today) -> str:
         lines += ["", "Your industries (themes counted from headlines, not a forecast)"]
         now = datetime.fromisoformat(t.generated)
         lines += [f"  {x}" for i in t.industries for x in industry_news.lines(i, now)]
+    if t.voices.stocks:
+        lines += ["", "Others on your stocks (more with `soberbull voices`)"]
+        lines += [f"  {s.symbol}: {voices.stock_words(s)}" for s in t.voices.stocks]
     lines += ["", "Coming up"]
     for a in t.ahead:
         mark = " (estimated)" if a.estimated else ""

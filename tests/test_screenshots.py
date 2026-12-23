@@ -29,7 +29,7 @@ def readme_pictures() -> set[str]:
 
 def test_the_script_writes_exactly_the_pictures_the_readme_shows():
     assert readme_pictures() == set(shots.outputs())
-    assert shots.outputs()[-1] == "tour.gif" and len(shots.PAGES) == 10
+    assert shots.outputs()[-1] == "tour.gif" and len(shots.PAGES) == 11
 
 
 def test_the_committed_pictures_are_the_size_the_script_makes():
