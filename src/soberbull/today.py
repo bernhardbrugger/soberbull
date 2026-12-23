@@ -23,6 +23,7 @@ from . import (
     journal,
     morning,
     outlook,
+    pulse,
     reasons,
     registry,
 )
@@ -74,6 +75,7 @@ class Driver:
 class Today:
     generated: str
     headline: Headline = field(default_factory=Headline)
+    pulse: pulse.Pulse = field(default_factory=pulse.Pulse)  # what matters now, three facts
     drivers: list[Driver] = field(default_factory=list)
     backdrop: list[str] = field(default_factory=list)
     headlines: list[dict] = field(default_factory=list)  # symbol, title, publisher, published, url
@@ -325,7 +327,10 @@ def build(
         a for a in glance.coming_up(store, prof, views, now, schedule, AHEAD_DAYS)
         if a.kind != "run"
     ]  # fmt: skip
-    t.watch = [w.text for w in glance.watch(views)] + _concentration(view)
+    near = glance.watch(views)
+    weights = {h.symbol: h.weight for h in view.holdings} if view is not None else {}
+    t.pulse = pulse.build(digest.rows, digest.items, near, t.ahead, now.date(), weights)
+    t.watch = [w.text for w in near] + _concentration(view)
     t.watch += [i["short"] for i in digest.items if i.get("kind") == "review"]
     t.watch += hypotheses.just_happened(store, prof, now)
     t.ideas = ideas.build(store, prof, now, view, record=False)
@@ -409,6 +414,8 @@ def text(t: Today) -> str:
         )
         if h.note:
             lines.append(h.note)
+    if t.pulse.facts:
+        lines += ["", "What matters now", *[f"  {x}" for x in pulse.lines(t.pulse)]]
     if t.drivers:
         lines += ["", "What moved it"]
         lines += [f"  {_driver_line(d)}" for d in t.drivers[:TEXT_DRIVERS]]

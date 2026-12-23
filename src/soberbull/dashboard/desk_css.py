@@ -500,4 +500,40 @@ body.wide .bar,body.wide main,body.wide footer{max-width:1380px}
 @media (max-width:760px){.deskhead.symhead h1{flex:1 1 0}.symacts{flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.symacts .button{flex:none}}
 @media (max-width:760px){.desk.cards .w:not(.editing){padding:16px}.deskhead h1{flex-basis:100%}}
 @media (prefers-reduced-motion:reduce){.tape{overflow-x:auto;white-space:nowrap}.tape-set{flex-wrap:nowrap}}
+/* what matters now: three facts and the scale of usual days */
+.pulse{display:grid;gap:16px;margin:8px 0 14px;background:var(--panel);border-radius:20px;padding:20px 22px}
+.pulse h2{margin:0 0 12px}.pulse h3{margin:4px 0 8px;font-size:15px}.pulse .meta{margin:8px 0 0}
+.pfs{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.pf{background:var(--bg);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.pf p{margin:0}.pfhead{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:17px;font-variant-numeric:tabular-nums}
+.pftitle{font-weight:600;font-size:17px;line-height:1.3;overflow-wrap:anywhere}.pfdetail{color:var(--muted);font-size:14px;line-height:1.4}
+.pfgo{margin-top:auto;padding-top:6px;font-size:14px}.pfquiet{font-size:17px;margin:0}
+.swfield{position:relative;height:calc(var(--lanes)*40px + 8px);border-radius:12px;
+background:linear-gradient(90deg,color-mix(in srgb,var(--bad) 12%,transparent),transparent 27%,color-mix(in srgb,var(--text) 9%,transparent) 29% 71%,transparent 73%,color-mix(in srgb,var(--ok) 12%,transparent))}
+.swfield::after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px dashed var(--line2)}
+.sw{position:absolute;z-index:1;top:calc(var(--lane)*40px + 6px);transform:translateX(-50%);display:grid;justify-items:center;gap:2px;color:var(--text);font-size:12px;font-weight:600;line-height:1.2;text-decoration:none}
+.sw i{width:14px;height:14px;border-radius:50%;background:var(--muted);box-shadow:0 0 0 3px var(--panel)}
+.sw.neg i{background:var(--bad);box-shadow:0 0 0 3px var(--panel),0 0 14px 4px color-mix(in srgb,var(--bad) 55%,transparent)}
+.sw.pos i{background:var(--ok);box-shadow:0 0 0 3px var(--panel),0 0 14px 4px color-mix(in srgb,var(--ok) 55%,transparent)}
+.sw.calm span{color:var(--muted)}.sw:hover span,.sw:focus-visible span{color:var(--accent)}
+.sw:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+.swaxis{display:grid;grid-template-columns:1fr auto 1fr;font-size:12px;color:var(--muted);margin-top:4px}.swaxis span:last-child{text-align:right}
+@media (min-width:980px){.pulse:has(.pscale){grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:28px}}
+/* the sober chart: neutral line, the trail of an ordinary day, light only where it was left */
+.halo{fill:var(--text);fill-opacity:.1}.lit{fill:none;stroke-width:3.4;stroke-linecap:round}
+.lit.up{stroke:var(--ok);filter:drop-shadow(0 0 4px var(--ok))}.lit.down{stroke:var(--bad);filter:drop-shadow(0 0 4px var(--bad))}
+.level line{stroke:var(--warn);stroke-width:1.2;stroke-dasharray:2 4}.level text,.mword{paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}
+.level text{fill:var(--warn)}.mword{fill:var(--text);font-weight:600}
+.lasttag rect{fill:var(--text)}.lasttag text{fill:var(--panel);font-weight:600}
+.stem{opacity:0}g:hover>.stem,.mk:hover .stem,.mk:focus-visible .stem{opacity:.6}
+.ckey{margin:4px 6px 8px}.ckey i{display:inline-block;vertical-align:middle;margin-right:6px;border-radius:4px}
+.ckhalo{width:18px;height:10px;background:color-mix(in srgb,var(--text) 16%,transparent)}.ckey .ckhot{width:18px;height:4px;margin-left:4px;background:linear-gradient(90deg,var(--ok) 50%,var(--bad) 50%)}
+.symswing{max-width:460px;margin:10px 0 4px}.symswing .swfield{height:30px}.symswing .sw{top:8px}
+.rangerow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px}
+.period{margin:0;font-weight:600;font-variant-numeric:tabular-nums}.period small{color:var(--muted);font-weight:400}
+.symmenu{position:relative}.symmenu summary{list-style:none;cursor:pointer}.symmenu summary::-webkit-details-marker{display:none}
+.symmenu>div{position:absolute;right:0;top:calc(100% + 8px);z-index:9;display:grid;gap:6px;min-width:210px;padding:10px;background:var(--panel);border:1px solid var(--line2);border-radius:16px;box-shadow:0 12px 36px rgba(0,0,0,.28)}
+a.brand{color:var(--text);text-decoration:none}
+@media (max-width:760px){.symacts:has(.symmenu){overflow:visible}.symmenu>div{right:auto;left:0}}
+@media (prefers-reduced-motion:no-preference){.chart .lit{animation:areain .8s ease-out 1s both}.sw i{animation:popin .45s cubic-bezier(.3,1.4,.5,1) both}}
 """

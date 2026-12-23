@@ -5,9 +5,11 @@ from __future__ import annotations
 from starlette.requests import Request
 from starlette.routing import Route
 
+from ... import pulse
 from ..context import Context, is_working
 from ..desk import REGISTRY, load, load_layout, toolbox_html
 from ..desk.render import Where, edit_bar, jump_html, layout_parts, views_html
+from ..pulse_view import pulse_html
 from ..start_view import start_html
 
 
@@ -43,7 +45,9 @@ def routes(ctx: Context) -> list[Route]:
                 + f'<div class="editwrap"><div>{desk}</div>{toolbox_html(placed, ctx.csrf())}</div>'
             )
             return page("Overview", body, "/", scripts=True, wide=True)
-        jump = jump_html(shown)
-        return page("Overview", head + jump + desk, "/", refresh=4 if working else 0, wide=True)
+        weights = {h.symbol: h.weight for h in d.pview.holdings} if d.pview else {}
+        now = pulse.build(d.rows, d.digest.items, d.near, d.ahead, d.now.date(), weights)
+        top = pulse_html(now) + jump_html(shown)
+        return page("Overview", head + top + desk, "/", refresh=4 if working else 0, wide=True)
 
     return [Route("/", overview)]

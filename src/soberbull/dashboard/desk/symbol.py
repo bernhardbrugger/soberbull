@@ -14,7 +14,7 @@ from typing import Any
 
 import pandas as pd
 
-from ... import commands, fx, journal, morning, move_report
+from ... import commands, fx, journal, morning, move_report, pulse
 from ... import profile as profile_mod
 from ...analytics.returns import key_moments
 from ...checks import check_symbol
@@ -25,9 +25,10 @@ from ..brand import heading, mark
 from ..compare_view import compare_html
 from ..compare_view import parse as parse_compare
 from ..glance_view import symbol_changes_html
-from ..hero import DEFAULT_RANGE, RANGES, range_days, ranges_html
+from ..hero import DEFAULT_RANGE, RANGES, range_days, ranges_html, tone
 from ..indicators import overlays, wrap
 from ..parts import STUDY_LABELS, checks_html, insiders_html
+from ..pulse_view import swing_html
 from ..symbol_view import (
     Held,
     bench_change,
@@ -123,6 +124,15 @@ def load_symbol(ctx, raw_symbol: str, compare: str = "", back: str = "") -> Symb
         if position is not None:
             cur, factor = fx.unit(quoted)  # pence are shown as pounds
             held = Held(position.shares * factor, position.cost, cur)
+        theses = [v for v in journal.views(st, prof, now, None) if v.symbol == sym]
+        levels = [(held.cost, "your cost")] if held and held.cost and cur == quoted else []
+        levels += [
+            (r.line, "your tripwire")
+            for v in theses
+            if v.status == "open"
+            for r in v.rules
+            if r.line is not None
+        ]
         names, notes = parse_compare(compare, sym)
         others = {}
         for name in names:
@@ -152,6 +162,7 @@ def load_symbol(ctx, raw_symbol: str, compare: str = "", back: str = "") -> Symb
                 why=sym,
                 lines=lines,
                 band=band,
+                levels=levels,
             ),
             available=available,
             compare=names,
@@ -172,7 +183,7 @@ def load_symbol(ctx, raw_symbol: str, compare: str = "", back: str = "") -> Symb
                 kind: commands.study_headline(st, prof, sym, kind, now)
                 for kind in commands.STUDY_KINDS
             },
-            theses=[v for v in journal.views(st, prof, now, None) if v.symbol == sym],
+            theses=theses,
         )
         data.posts = st.posts_for(sym, 6)
         for source in st.attention_sources():
@@ -213,10 +224,19 @@ def sym_chart(d: SymbolData) -> str:
         if d.row
         else ""
     )
+    if d.row and d.row["z"] is not None:
+        swing = pulse.Swing(d.sym, d.row["z"], d.row["ret1"])
+        head += f'<div class="symswing">{swing_html([swing], names=False)}</div>'
+    seen = d.close.dropna().tail(range_days(d.range))
+    change = float(seen.iloc[-1] / seen.iloc[0] - 1) * 100
+    period = (
+        f'<p class="period {({"ok": "pos", "bad": "neg"}).get(tone(change), "")}">'
+        f"{signed(change, 1)}% <small>over the days shown</small></p>"
+    )
     keep = f"&compare={'+'.join(d.compare)}" if d.compare else ""
     ranges = ranges_html(f"/s/{d.sym}", d.range, keep)
     chart = f'<div class="chartbox">{d.chart}</div>'
-    return f"{head}{ranges}{wrap(chart, d.close, d.available, range_days(d.range))}{legend}"
+    return f'{head}<div class="rangerow">{ranges}{period}</div>{wrap(chart, d.close, d.available, range_days(d.range))}{legend}'
 
 
 @widget("sym_changes", "What changed", "Overview", "Everything notable about this symbol since "

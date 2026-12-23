@@ -49,8 +49,7 @@ def routes(ctx: Context) -> list[Route]:
         edit = request.query_params.get("edit") == "1"
         placed = load_layout("symbol")
         desk, shown = layout_parts(placed, data, edit, ctx.csrf(), ctx.csrf_token(), where)
-        acts = (
-            f'<a class="button" href="/analyze/{esc(sym)}">Analyze</a>'
+        tools = (
             f'<a class="button ghost" href="/s/{esc(sym)}/basket">Basket</a>'
             f'<a class="button ghost" href="/lab/{esc(sym)}">Lab</a>'
             f'<a class="button ghost" href="/next/{esc(sym)}">What next?</a>'
@@ -58,7 +57,12 @@ def routes(ctx: Context) -> list[Route]:
             f'<a class="button ghost" href="/peers?symbol={esc(sym)}">Similar companies</a>'
         )
         if not edit:
-            acts += f'<a class="button ghost" href="/s/{esc(sym)}?edit=1">Edit this page</a>'
+            tools += f'<a class="button ghost" href="/s/{esc(sym)}?edit=1">Edit this page</a>'
+        acts = (
+            f'<a class="button" href="/analyze/{esc(sym)}">Analyze</a>'
+            f'<details class="symmenu"><summary class="button ghost">More tools</summary>'
+            f"<div>{tools}</div></details>"
+        )
         name = f"<small>{esc(data.name)}</small>" if data.name else ""
         head = (
             f'<div class="deskhead symhead">{avatar(sym)}<h1>{esc(sym)}{name}</h1>'
