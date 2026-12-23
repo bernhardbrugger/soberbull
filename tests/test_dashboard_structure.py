@@ -21,7 +21,7 @@ PAGES = ("analysis", "ask", "assistant", "basket", "brief", "daily", "desk", "ex
          "hypotheses", "ideas", "industries", "journal", "lab", "lab_scripts", "more", "outlook",
          "overview", "peers",
          "portfolio", "portfolio_import", "profile", "runs", "scan", "search", "setup", "symbol",
-         "today")  # fmt: skip
+         "today", "voices")  # fmt: skip
 URLS = {
     ("/", "GET"), ("/brief", "GET"), ("/setup", "GET"), ("/setup/test", "POST"),
     ("/setup/key", "POST"), ("/setup/key/remove", "POST"), ("/profile", "GET"),
@@ -57,6 +57,7 @@ URLS = {
     ("/next", "GET"), ("/next/{symbol}", "GET"), ("/next/{symbol}/ask", "POST"),
     ("/industries", "GET"), ("/industries/find", "POST"), ("/industries/save", "POST"),
     ("/industries/remove", "POST"),
+    ("/voices", "GET"), ("/voices/switch", "POST"),
     ("/peers/find", "POST"), ("/peers/save", "POST"), ("/layout", "POST"),
 }  # fmt: skip
 

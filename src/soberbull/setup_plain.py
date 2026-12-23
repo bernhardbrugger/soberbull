@@ -32,6 +32,11 @@ CAPABILITIES = (
         (("calendar", "fred-calendar"),),
         "any",
     ),
+    (
+        "Trades that members of the US Congress disclosed",
+        (("voices", "capitol-street-bets"),),
+        "any",
+    ),
     ("Similar companies of a stock", (("industry", "sec"),), "any"),
     ("Find a stock by its name worldwide", (("lookup", "alphavantage-search"),), "any"),
     ("What people search for (Google Trends)", (("macro", "google-trends"),), "any"),
@@ -61,6 +66,7 @@ HEADINGS = {
     "channels": "Telegram",
     "calendar": "Economic calendar",
     "industry": "Similar companies",
+    "voices": "Voices (what others say and trade)",
 }
 
 
@@ -144,7 +150,7 @@ def key_unlocks(name: str) -> str:
         return "the AI assistant (optional; hosted, so your questions leave this machine)"
     by_kind: dict[str, set[str]] = {}
     for s in registry.specs():
-        if name in s.needs:
+        if name in (*s.needs, *s.wants):
             by_kind.setdefault(s.kind, set()).add(s.id)
     parts = []
     for kind in registry.KINDS:

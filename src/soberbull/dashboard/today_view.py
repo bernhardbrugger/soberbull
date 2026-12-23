@@ -19,6 +19,7 @@ from .ideas_view import today_html as ideas_html
 from .industries_view import today_html as industries_html
 from .outlook_view import line_html
 from .pulse_view import pulse_html
+from .voices_view import today_html as voices_html
 from .widgets import avatar, chip, esc, kpi, open_link, price_chart, spark
 
 QUESTIONS = (
@@ -322,6 +323,7 @@ def page_body(t: today.Today, note, now: datetime | None = None, active: str = T
             '</div><div class="tdcol tdright">',
             _cell("markets", markets_html(t, note)),
             _cell("ahead", ahead_html(t, note) + watch_html(t)),
+            _cell("voices", voices_html(t.voices)) if t.voices.stocks else "",
             "</div>",
             _cell("ideas", ideas_html(t.ideas, t.chatter)),
         ]

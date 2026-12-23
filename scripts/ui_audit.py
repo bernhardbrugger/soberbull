@@ -36,6 +36,7 @@ PAGES = (
     "/next/ACMEX",
     "/next/HOOLI",
     "/industries",
+    "/voices",
     "/assistant", "/analyze/ACMEX", "/lab/ACMEX", "/lab/scripts", "/search?q=acme",
     "/ask", "/ask?q=how+is+ACMEX+doing%3F",
     "/s/ACMEX/basket", "/daily", "/runs", "/glossary",

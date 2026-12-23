@@ -114,6 +114,7 @@ async def test_the_server_lists_nineteen_read_only_tools(tmp_path):
         "get_portfolio",
         "get_profile",
         "get_thesis",
+        "get_voices",
         "list_connectors",
         "search_markets",
         "store_info",

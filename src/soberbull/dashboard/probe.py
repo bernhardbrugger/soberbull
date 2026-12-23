@@ -54,6 +54,8 @@ def probe(spec: registry.ConnectorSpec) -> str:
         snaps = inst.snapshots()
         top = snaps[-1].rows[0].symbol if snaps and snaps[-1].rows else "none"
         return f"ok: {len(snaps)} day(s); the most mentioned is {top}"
+    if spec.kind == "voices":
+        return f"ok: reachable, {len(inst.voices())} entries"
     if spec.kind == "industry":
         found = inst.industry("MU")
         return f"ok: MU is in {found.name}, with {len(found.members)} other listed companies"

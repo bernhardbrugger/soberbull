@@ -404,6 +404,7 @@ SOURCE_NAMES = {
     "polymarket": "Polymarket", "kalshi": "Kalshi", "x": "X",
     "alphavantage-overview": "Alpha Vantage",
     "alphavantage-search": "Alpha Vantage",
+    "capitol-street-bets": "Capitol Street Bets",
     "coingecko": "CoinGecko", "csv": "your CSV files", "telegram": "Telegram",
 }  # fmt: skip
 
@@ -414,7 +415,7 @@ KIND_NAMES = {
     "fundamentals": "company fundamentals", "lookup": "finding a stock by name",
     "calendar": "the dates of the big economic releases",
     "industry": "companies of the same industry", "industries": "news about your industries",
-    "ideas": "the ideas list",
+    "ideas": "the ideas list", "voices": "what others say and trade",
 }  # fmt: skip
 
 HTTP_REASONS = {
@@ -441,6 +442,8 @@ def target_words(kind: str, source: str, key: str) -> str:
         return f"the market-wide insider scan from {who}"
     if kind == "events":
         return f"world events from {who}"
+    if kind == "voices":
+        return f"what others say and trade from {who}"
     if kind == "calendar":
         return f"the dates of the big economic releases from {who}"
     noun = {"prices": "prices for", "news": "news for", "filings": "filings of",

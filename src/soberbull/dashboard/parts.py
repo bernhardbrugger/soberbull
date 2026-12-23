@@ -75,7 +75,9 @@ def known_settings() -> list[str]:
     """Every setting that can be stored: those the sources need, and the assistant's keys."""
     from ..ai.providers import KEY_SETTINGS
 
-    return sorted({n for spec in registry.specs() for n in spec.needs} | set(KEY_SETTINGS))
+    return sorted(
+        {n for spec in registry.specs() for n in (*spec.needs, *spec.wants)} | set(KEY_SETTINGS)
+    )
 
 
 USES = {
@@ -90,6 +92,7 @@ USES = {
     "channels": "Telegram",
     "calendar": "the dates of the big economic releases",
     "industry": "similar companies",
+    "voices": "what others say and trade",
 }
 
 

@@ -10,7 +10,7 @@ from .envvars import env_value, source_of
 
 KINDS = (
     "prices", "news", "filings", "insiders", "scan", "events", "macro", "markets", "attention",
-    "social", "fundamentals", "lookup", "channels", "calendar", "industry",
+    "social", "fundamentals", "lookup", "channels", "calendar", "industry", "voices",
 )  # fmt: skip
 STATUSES = ("works", "experimental")
 ID_PATTERN = re.compile(r"^[a-z0-9][a-z0-9-]{0,39}$")
@@ -31,6 +31,7 @@ CALL_METHOD = {
     "channels": "send",
     "calendar": "releases",
     "industry": "industry",
+    "voices": "voices",
 }
 
 
@@ -44,6 +45,7 @@ class ConnectorSpec:
     factory: Callable[[], object]
     terms: str
     needs: tuple[str, ...] = ()
+    wants: tuple[str, ...] = ()  # used when set, but it works without
     limits: str = ""
     status: str = "works"
     homepage: str = ""

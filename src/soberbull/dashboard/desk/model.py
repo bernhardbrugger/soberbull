@@ -92,7 +92,7 @@ JUMP_LABELS = {
     "sym_checks": "Checks", "sym_news": "Headlines", "sym_filings": "Filings",
     "sym_insiders": "Insiders", "sym_thesis": "Thesis", "sym_after": "After events",
     "sym_attention": "Chatter", "x_feed": "X", "trending": "Trending", "sym_posts": "On X",
-    "sym_moments": "Big days", "sym_compare": "Compare",
+    "sym_moments": "Big days", "sym_compare": "Compare", "sym_voices": "Voices",
 }  # fmt: skip
 
 Placed = tuple[str, int]  # (widget id, width in columns)
@@ -109,6 +109,7 @@ DEFAULT_SYMBOL: tuple[Placed, ...] = (
     ("sym_posts", 6),
     ("sym_insiders", 7),
     ("sym_attention", 5),
+    ("sym_voices", 12),
     ("sym_compare", 12),
     ("sym_after", 12),
 )

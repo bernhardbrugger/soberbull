@@ -31,6 +31,7 @@ from . import (
     registry,
     scheduler,
     today,
+    voices,
 )
 from . import (
     demo as demo_mod,
@@ -241,6 +242,11 @@ def build_parser() -> argparse.ArgumentParser:
     nx.add_argument("symbol", nargs="?", help="leave out to see how all readings turned out")
     nx.add_argument("--ask", action="store_true", help="ask your AI (one request, once per day)")
     nx.add_argument("--store", default=str(default_path()))
+    vo = sub.add_parser(
+        "voices", help="what others said or traded in your stocks, and how often they were right"
+    )
+    vo.add_argument("symbol", nargs="?", help="only this stock")
+    vo.add_argument("--store", default=str(default_path()))
     ind = sub.add_parser(
         "industries", help="news of whole industries: which themes last, how much you hold of it"
     )
@@ -737,6 +743,17 @@ def _next(args) -> int:
     return 0
 
 
+def _voices(args) -> int:
+    prof = profile.load(args.config)
+    sym = check_symbol(args.symbol) if args.symbol else None
+    st = Store(Path(args.store))
+    try:
+        print(voices.text(voices.build(st, prof, symbol=sym), sym))
+    finally:
+        st.close()
+    return 0
+
+
 def _industries(args) -> int:
     if args.remove:
         path = industry_setup.remove(args.remove, args.config)
@@ -1143,6 +1160,8 @@ def main(argv: list[str] | None = None) -> int:
             return _hypotheses(args)
         if args.cmd == "next":
             return _next(args)
+        if args.cmd == "voices":
+            return _voices(args)
         if args.cmd == "industries":
             return _industries(args)
         if args.cmd == "today":

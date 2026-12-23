@@ -51,6 +51,9 @@ class Providers:
     def industry(self):
         return registry.create("industry", "sec")
 
+    def voices(self, name: str):
+        return registry.create("voices", name)
+
     def social(self, name: str):
         return registry.create("social", name)
 

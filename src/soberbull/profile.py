@@ -20,12 +20,13 @@ TOP_KEYS = {
     "defaults", "watchlists", "symbols", "store", "collect", "telegram", "portfolio", "industries",
 }  # fmt: skip
 INDUSTRY_SOURCES = ("gdelt", "none")  # the one source that searches the world's news by words
+VOICE_SOURCES: tuple[str, ...] = ("capitol-street-bets",)
 TERM = re.compile(r"^[^\W_][\w .&'\-]{1,38}\w$")  # one word or phrase of a search text
 MAX_TERMS = 6
 TELEGRAM_KEYS = {"brief"}
 COLLECT_KEYS = {
     "lists", "events", "macro", "budgets", "at", "weekdays", "extra_news", "scan", "attention",
-    "calendar", "x", "industry_news",
+    "calendar", "x", "industry_news", "voices",
 }  # fmt: skip
 CLOCK_TIME = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")
 DEFAULT_BUDGETS = {"alphavantage": 20, "twelvedata": 300, "google-trends": 10, "x": 20}
@@ -59,6 +60,7 @@ macro = ["EXR/D.USD.EUR.SP00.A"]     # ECB series (keyless); also "nyfed:SOFR", 
 #                                    # come with your FRED key by default; false turns them off
 # attention = ["apewisdom", "reddit-board"]   # what Reddit talks about: counts and rank moves
 # (more boards: "coingecko" for the coins trending, keyless)
+# voices = ["capitol-street-bets"]   # who else is in it: disclosed trades of Congress
 # x = ["naval", "unusual_whales"]    # accounts on X to follow; needs X_BEARER_TOKEN, billed by X
 # (Google searches: put "google-trends:Micron_Technology" in macro above; needs SERPAPI_API_KEY)
 # at = "07:30"                       # `soberbull serve` collects at this local time every day
@@ -127,6 +129,7 @@ class Collect:
     x: tuple[str, ...] = ()  # accounts on X whose posts are collected (needs X_BEARER_TOKEN)
     calendar: bool | None = None  # release dates: None = whenever a FRED key is set, False = off
     industry_news: str = "gdelt"  # who is asked about the industries of the profile, or "none"
+    voices: tuple[str, ...] = ()  # names of VOICE_SOURCES
 
 
 @dataclass(frozen=True)
@@ -350,9 +353,14 @@ def _collect(raw: object, watchlists: dict, errors: list[str]) -> Collect:
     if industry_news not in INDUSTRY_SOURCES:
         errors.append(f"collect.industry_news: {' or '.join(INDUSTRY_SOURCES)}")
         industry_news = "none"
+    voices = raw.get("voices", [])
+    if not isinstance(voices, list) or any(v not in VOICE_SOURCES for v in voices):
+        errors.append(f"collect.voices: a list of {' and '.join(VOICE_SOURCES)}")
+        voices = []
     return Collect(
         tuple(lists), tuple(events), tuple(macro), budgets, at, weekdays, tuple(extra_news), scan,
         tuple(attention), tuple(dict.fromkeys(accounts)), calendar, industry_news,
+        tuple(dict.fromkeys(voices)),
     )  # fmt: skip
 
 
@@ -1013,3 +1021,12 @@ def set_base_currency(currency: str, path: str | Path | None = None) -> Path:
 def set_scan(on: bool, path: str | Path | None = None) -> Path:
     """Switch the market-wide insider scan (and with it the ideas list) on or off."""
     return _set_line("collect", "scan", "true" if on else "false", path)
+
+
+def set_voice(source: str, on: bool, path: str | Path | None = None) -> Path:
+    """Switch one source of voices on or off."""
+    if source not in VOICE_SOURCES:
+        raise ProfileError(f"{source!r} is not one of {', '.join(VOICE_SOURCES)}")
+    now = load(path).collect.voices
+    kept = [s for s in VOICE_SOURCES if (on if s == source else s in now)]
+    return _set_line("collect", "voices", "[" + ", ".join(f'"{s}"' for s in kept) + "]", path)

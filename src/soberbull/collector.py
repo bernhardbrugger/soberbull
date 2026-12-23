@@ -17,7 +17,7 @@ from .store import Store, default_path
 
 KINDS = (
     "prices", "news", "filings", "insiders", "events", "macro", "scan", "attention", "social",
-    "calendar", "industries", "ideas",
+    "calendar", "industries", "ideas", "voices",
 )  # fmt: skip
 INSIDER_WINDOW_DAYS = 120
 CALENDAR_DAYS = 60  # how far ahead the release dates are asked for
@@ -150,6 +150,8 @@ def plan(
         for entry in prof.collect.attention:
             source, _, arg = entry.partition(":")
             targets.append(Target("attention", source, arg or "-"))
+    if "voices" in what:
+        targets += [Target("voices", source, "-") for source in prof.collect.voices]
     if "social" in what:
         targets += [Target("social", "x", account) for account in prof.collect.x]
     if "calendar" in what and prof.collect.calendar is not False:
@@ -226,6 +228,9 @@ def _execute(t: Target, providers: Providers, store: Store, now: datetime) -> tu
     if t.kind == "attention":
         snaps = providers.attention(t.source, "" if t.key == "-" else t.key).snapshots()
         return store.save_attention(snaps), f"{len(snaps)} day(s) of the board"
+    if t.kind == "voices":
+        found = providers.voices(t.source).voices()
+        return store.save_voices(found), f"{len(found)} seen"
     if t.kind == "social":
         posts = providers.social(t.source).posts([t.key], now - timedelta(days=14))
         return store.save_posts(posts), f"{len(posts)} seen"

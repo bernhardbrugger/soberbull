@@ -468,7 +468,15 @@ body.wide .bar,body.wide main,body.wide footer{max-width:1380px}
 .olgrid>div{display:contents}.olgrid>div:first-child>section:last-child{order:1}.olgrid>div:last-child>section:last-child{order:2}
 @media (min-width:980px){.olgrid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.olgrid>div{display:grid;gap:16px}}
 .ollist.solo li{grid-template-columns:minmax(0,1fr) auto}
-@media (max-width:560px){.ollist li{grid-template-columns:minmax(0,1fr) auto}.ollist .olsay{grid-column:1/-1;order:3}}
+@media (max-width:560px){.ollist li{grid-template-columns:minmax(0,1fr) auto}.ollist .olsay{grid-column:1/-1;order:3}
+.ollist.solo .olend{grid-column:1/-1;order:4;display:flex;align-items:center;justify-content:flex-start;gap:8px}}
+.vogrid,.vogrid>div{display:grid;gap:16px;align-items:start;align-content:start;min-width:0}.vogrid{margin:14px 0 18px}
+@media (min-width:980px){.vogrid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
+.vohead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-bottom:10px}.vohead>span:last-child{color:var(--muted);font-size:14.5px}
+.ollist.solo li:has(.voq){align-items:start}.voq{display:block;margin:8px 0;line-height:1.45}.olsay .voagainst{margin:0 0 6px;font-size:13.5px;line-height:1.45}
+.vorec,.vonames,.vosrc{list-style:none;margin:12px 0 0;padding:0}:is(.vorec,.vonames,.vosrc) li{padding:12px 0;border-top:1px solid var(--line)}
+.vorec small,.vosrc small{display:block;color:var(--muted);font-size:13.5px;line-height:1.45}.vorec .olscore{margin:10px 0 8px}.vonames li{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.vosrc small{margin:4px 0 10px}.vosrc form{margin:0}
 /* a symbol's page */
 .symhead{gap:10px 14px;margin-bottom:10px}.symhead .av{width:44px;height:44px;font-size:15px}
 .symhead h1 small{display:inline-block;margin-left:12px;font-size:17px;font-weight:400;letter-spacing:0;color:var(--muted)}

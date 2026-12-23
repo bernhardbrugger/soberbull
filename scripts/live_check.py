@@ -115,6 +115,16 @@ def _industry_news(p: Providers) -> str:
     return f"{len(items)} articles on {days} days from {len({i.source for i in items})} outlets"
 
 
+def _voices(name: str) -> Callable[[Providers], str]:
+    def ask(p: Providers) -> str:
+        found = p.voices(name).voices()
+        if not found:
+            raise ConnectorError(f"{name}: the answer held nothing about a listed stock")
+        return f"{len(found)} entries, newest {max(v.day for v in found)}"
+
+    return ask
+
+
 def _posts(p: Providers) -> str:
     posts = p.social("x").posts(["XDevelopers"], per_account=5)
     if not posts:
@@ -126,6 +136,7 @@ CHECKS = (
     Check("apewisdom", "attention", _boards("apewisdom")),
     Check("reddit-board", "attention", _boards("reddit-board")),
     Check("coingecko", "attention", _boards("coingecko")),
+    Check("capitol-street-bets", "voices", _voices("capitol-street-bets"), True),
     Check("twelvedata", "prices", _bars, include_only=True),
     Check("alphavantage-overview", "fundamentals", _overview, include_only=True),
     Check("fred", "macro", _series("fred", "DGS10"), include_only=True),

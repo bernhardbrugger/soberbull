@@ -22,7 +22,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from . import commands, demo_ideas, demo_outlook, hypotheses, journal
+from . import commands, demo_ideas, demo_outlook, demo_voices, hypotheses, journal
 from . import profile as profile_mod
 from .analytics import hypothesis as hyp
 from .connectors.base import InsiderTrade, NewsItem
@@ -55,6 +55,7 @@ macro = [
 ]
 attention = ["apewisdom", "reddit-board", "coingecko"]
 scan = true
+voices = ["capitol-street-bets"]
 x = ["marketmaven", "chartchad", "quietquant"]
 
 [industries.robotics]
@@ -489,6 +490,7 @@ def build(path: Path, now: datetime | None = None) -> dict[str, int]:
         _industry_news(store, now)
         _scan(store, now)
         demo_ideas.fill(store, now, _stamp(now))
+        demo_voices.fill(store, now, _stamp(now))
         _macro(store, now)
         _calendar(store, now)
         _attention(store, now)

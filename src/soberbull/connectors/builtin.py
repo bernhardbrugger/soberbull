@@ -29,6 +29,7 @@ from .social import XPosts
 from .telegram import TelegramChannel
 from .trends import GoogleTrends
 from .twelvedata import TwelveData
+from .voices import CapitolStreetBets
 
 AV_TERMS = (
     "Free key is for personal, non-commercial use (Alpha Vantage terms of service, section 2); "
@@ -278,6 +279,19 @@ BUILTIN = [
         "is a model's reading of snippets, not checked against hand-labelled posts. Chatter, "
         "not positions; not a signal. Id: reddit-board or reddit-board:owner/name.",
         homepage="https://github.com/bernhardbrugger/what-reddit-is-buying",
+    ),
+    ConnectorSpec(
+        id="capitol-street-bets",
+        kind="voices",
+        title="Stock trades members of the US Congress disclosed (the capitol-street-bets project)",
+        factory=CapitolStreetBets,
+        terms="Reads one public file of a GitHub repository. The board is that project's own work "
+        "(MIT); its disclosures come from Alpha Vantage. Check their terms before building "
+        "anything public on it.",
+        limits="The disclosures of about the last month, a few megabytes, kept for 6 hours. A "
+        "trade may be disclosed up to 45 days after it was made, sometimes later; amounts are "
+        "ranges. A sale can have many reasons.",
+        homepage="https://github.com/bernhardbrugger/capitol-street-bets",
     ),
     ConnectorSpec(
         id="cftc",
