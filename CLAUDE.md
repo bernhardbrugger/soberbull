@@ -11,7 +11,7 @@ soberbull demo --no-open --port 8765         # dashboard on invented data (rebui
 python -m ruff check src tests scripts       # never --fix blindly (see Pitfalls)
 python -m ruff format src tests scripts      # CI uses --check
 python -m mypy                               # config in pyproject: files=src
-python -m pytest -q                          # ~2 min; `-k name` for one; tests/test_desk_browser.py skips without Playwright+Chromium
+python -m pytest -q -n auto                  # all cores, ~2 min; one test: `-k name` without `-n auto`; tests/test_desk_browser.py skips without Playwright+Chromium
 python scripts/screenshots.py --only overview,editor   # retake README pictures when a page changed
 python scripts/ui_audit.py                   # screenshots at 1280 and 390 px, light and dark, plus overflow report
 ```

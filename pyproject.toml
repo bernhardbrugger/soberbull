@@ -20,7 +20,7 @@ mcp = ["mcp>=2.3,<3"]
 keys = ["keyring>=25"]
 dashboard = ["starlette>=1.0", "uvicorn>=0.30", "python-multipart>=0.0.9"]
 screenshots = ["playwright>=1.40", "pillow>=10"]  # scripts/screenshots.py retakes the README pictures
-dev = ["pytest>=8", "pytest-asyncio>=0.24", "ruff>=0.6", "mypy>=2.4,<3", "pandas-stubs>=3.0", "mcp>=2.3,<3", "keyring>=25", "starlette>=1.0", "uvicorn>=0.30", "python-multipart>=0.0.9"]
+dev = ["pytest>=8", "pytest-asyncio>=0.24", "pytest-xdist>=3.6", "ruff>=0.6", "mypy>=2.4,<3", "pandas-stubs>=3.0", "mcp>=2.3,<3", "keyring>=25", "starlette>=1.0", "uvicorn>=0.30", "python-multipart>=0.0.9"]
 
 [project.scripts]
 soberbull = "soberbull.cli:main"
